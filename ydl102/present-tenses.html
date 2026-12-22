@@ -337,7 +337,7 @@ const speak = (text, rate = .9, done) => {
 };
 
 /* Hazır ses dosyası varsa onu çalar, yoksa ya da açılmazsa cihazın sesine geçer. */
-const CLIPS = new Set([]), player = new Audio();
+const CLIPS = new Set(["diyalog-0", "diyalog-1", "diyalog-2", "diyalog-3", "dinleme-0", "dinleme-1", "dinleme-2", "dinleme-3", "dikte-0", "dikte-1", "dikte-2", "dikte-3", "dikte-4", "canlandir-0-0", "canlandir-0-1", "canlandir-0-2", "canlandir-0-3", "canlandir-0-4"]), player = new Audio();
 let turn = 0;
 const stop = () => { turn++; player.pause(); synth?.cancel(); };
 const say = (key, text, rate = .9, done) => {

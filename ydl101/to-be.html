@@ -81,7 +81,7 @@ td:first-child,td:nth-child(3){font-weight:700;color:var(--red)}
 .form label{display:grid;gap:4px;font-size:15px;font-weight:600}
 .form :is(input,select),textarea,.dict{width:100%;min-height:48px;border:2px solid var(--line);border-radius:10px;background:var(--bg);padding:9px 12px;font-size:17px}
 .dict{max-width:560px}textarea{min-height:200px;line-height:1.6}
-.read{font-size:18px;line-height:1.7}
+.read{font-size:18px;line-height:1.7;white-space:pre-line}
 h2:focus{outline:none}.end{background:var(--pink)}.big{font:700 clamp(52px,9vw,84px)/1 "Baloo 2",sans-serif}
 .bars{display:grid;gap:8px}.bars div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 4em;gap:12px;align-items:center;font-size:15px}
 .bars i{height:12px;border-radius:6px;background:linear-gradient(var(--teal),var(--teal)) 0/var(--p) 100% no-repeat var(--bg)}
@@ -320,14 +320,14 @@ const WEEK = {
     { id: "canlandir", type: "roleplay", name: "Dinle ve canlandır", hint: "Alice'in doğum günü. Diyaloğu dinleyin, sonra bir rol seçip o kişinin sözlerini siz yüksek sesle söyleyin.",
       items: [{ t: "Doğum günü", lines: [["Alice","Hi, Harry! How are you today?","cheerful"],["Harry","Hello, Alice! I'm fine, thanks. Are you tired?","friendly"],["Alice","No, I'm not. I'm very excited! Today is my birthday.","very excited"],["Harry","Happy birthday! How old are you now?","surprised, happy"],["Alice","I'm 20 years old. Are you hungry? The cake is ready!","happy"],["Harry","Yes, I am!","enthusiastic"]] }] },
     { id: "okuma", type: "reading", name: "Oscar'ı tanı", hint: "Metni okuyun, sonra soruları yanıtlayın.",
-      text: "Hello! My name is Oscar. I am 20 years old, and I am a student at a university in Bristol. My city is green and beautiful. Today it is cloudy, but it isn't cold. My parents are not in Bristol. They are in Liverpool. My sister, Nora, is a teacher. She is 26 years old, and she is very busy this week. My best friend is Leo. We are in the same class, and we are happy to be at university together!",
+      text: "Hello! My name is Oscar, and I am a new student at a university in Bristol. Today is my first day, so I am a little nervous. But I am not alone, because my best friend Leo is here with me. He is a new student, too, and we are in the same class.\n\nThe classroom is small, but it is warm and bright. The teacher is Mrs. Brown. She is from Liverpool, and she is very friendly. The other students are friendly, too.\n\nNow the lesson is over, and Leo and I are in the café. We are tired, but we are very happy!",
       items: [
-        { q: "Oscar is a teacher.", a: "False", o: ["True","False"], keep: true, why: "Oscar öğrenci, öğretmen olan kız kardeşi Nora." },
-        { q: "It is cold and sunny in Bristol today.", a: "False", o: ["True","False"], keep: true, why: "Hava bulutlu ama soğuk değil." },
-        { q: "Oscar's parents are in Liverpool.", a: "True", o: ["True","False"], keep: true, why: "“They are in Liverpool.”" },
-        { q: "Nora is Oscar's sister.", a: "True", o: ["True","False"], keep: true, why: "“My sister, Nora, is a teacher.”" },
-        { q: "Is Oscar 20 years old?", a: "Yes, he is.", o: ["Yes, he is.","Yes, he's.","No, he isn't."], why: "Olumlu kısa cevapta kısaltma yapılmaz: Yes, he is." },
-        { q: "Are Oscar and Leo in the same class?", a: "Yes, they are.", o: ["Yes, they are.","Yes, he is.","No, they aren't."], why: "“We are in the same class.”" }] },
+        { q: "Oscar is a teacher.", a: "False", o: ["True","False"], keep: true, why: "Oscar öğrenci, öğretmen olan Mrs. Brown." },
+        { q: "Oscar and Leo are in different classes.", a: "False", o: ["True","False"], keep: true, why: "“We are in the same class.”" },
+        { q: "The classroom is small.", a: "True", o: ["True","False"], keep: true, why: "“The classroom is small, but it is warm and bright.”" },
+        { q: "Mrs. Brown is from Liverpool.", a: "True", o: ["True","False"], keep: true, why: "“She is from Liverpool.” She, Mrs. Brown'ın yerine geçiyor." },
+        { q: "Is Leo a new student?", a: "Yes, he is.", o: ["Yes, he is.","Yes, he's.","No, he isn't."], why: "Olumlu kısa cevapta kısaltma yapılmaz: Yes, he is." },
+        { q: "Are Oscar and Leo in the classroom now?", a: "No, they aren't.", o: ["Yes, they are.","No, he isn't.","No, they aren't."], why: "“Now the lesson is over, and Leo and I are in the café.”" }] },
     { id: "mesaj", type: "message", name: "Jack ile mesajlaş", hint: "Arkadaşınız Jack size yazıyor. En uygun cevabı seçerek konuşmayı sürdürün.", who: "Jack",
       items: [
         { q: "Hi, @! It's Jack. Are you at home?", a: "No, I'm not. I'm in the library.", o: ["No, I'm not. I'm in the library.","No, I amn't. I'm in the library.","No, I isn't. I'm in the library."], why: "Olumsuz kısa cevap: No, I'm not." },

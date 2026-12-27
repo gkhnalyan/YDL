@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Would you like to meet? | YDL 100</title>
+<meta name="claude:search" content="Interactive English lesson page for Turkish speakers (YDL 100): Would you like to meet? Word cards, picture quizzes, sorting, sentence building, recorded dialogues, dictation, a chat simulation, a writing task and a scored quiz.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito+Sans:wght@400;600;700&family=Patrick+Hand&display=swap">
+<style>
+:root{color-scheme:light dark;--teal:light-dark(#08665f,#6fd9cd);--wrong:light-dark(#5b3f9e,#c3b1f5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2","Trebuchet MS",sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,52px)}h2{font-size:clamp(27px,4vw,36px)}h3{font-size:20px}
+p{margin:0;max-width:68ch}
+.in{max-width:1120px;margin:auto;padding-inline:max(16px,4vw)}
+header{background:var(--pink)}
+header .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px 40px;align-items:end;padding-top:clamp(24px,4vw,48px)}
+header .txt{padding-bottom:clamp(24px,4vw,48px);display:grid;gap:16px;align-self:center}
+header svg{display:block;width:100%;height:auto}
+ .top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding-block:8px}
+.top a{color:inherit;font-weight:700;text-decoration:none;padding:11px 0}
+.meter{height:12px;border-radius:6px;background:var(--pink)}.meter i{display:block;height:100%;width:0;border-radius:6px;background:var(--teal);transition:width .4s}
+body.on #back::before{content:"";display:inline-block;width:9px;height:9px;border:solid;border-width:0 0 3px 3px;rotate:45deg;margin:0 8px 1px 2px}
+body.on header,body.on #map,body.on .end{display:none}body:not(.on) .act{display:none}.act{display:none}.act.cur{display:block}
+#map h2{margin-bottom:14px}.stage{padding-block:26px}.stage:nth-child(even){background:var(--pale)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,235px),1fr));gap:14px}
+.tile{display:grid;grid-template-columns:58px minmax(0,1fr);gap:2px 14px;align-items:center;padding:14px;border-radius:18px;background:var(--pink);color:inherit;text-decoration:none;min-height:96px;transition:translate .15s}
+.stage:nth-child(4n+2) .tile{background:var(--sun)}.stage:nth-child(4n+3) .tile{background:light-dark(#bfe6e0,#0f4a45)}.stage:nth-child(4n+4) .tile{background:light-dark(#d9e3f7,#26375e)}
+.tile:hover{translate:0 -3px}.tile svg{width:58px;height:58px;grid-row:span 2}.tile b{font:700 19px/1.15 "Baloo 2",sans-serif;align-self:end}.tile span{font-size:15px;align-self:start}
+.tile.ok b::after{content:"";display:inline-block;width:9px;height:15px;border:solid var(--teal);border-width:0 4px 4px 0;rotate:42deg;margin-left:10px}
+.panel{background:var(--bg);border-radius:22px;padding:clamp(16px,3vw,34px)}
+.act{min-height:calc(100vh - 62px);background:var(--pink)}.act>.in{max-width:900px}
+.foot{display:flex;justify-content:space-between;gap:10px}.foot a{color:inherit;font-weight:700;padding:12px 0;text-decoration:none}.foot a:last-child{text-align:right}.foot a{flex:1 1 0;min-width:0}@media(max-width:350px){.act td,.act th{font-size:12px;padding-inline:3px}}
+.act,.end{padding-block:clamp(24px,4vw,48px)}
+section>.in{display:grid;gap:18px}.act .hint{margin-top:6px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{min-height:46px;padding:9px 18px;border:2px solid var(--line);border-radius:12px;background:var(--bg);font-weight:600;cursor:pointer;text-align:start;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+button:hover:not(:disabled){border-color:var(--red)}button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.go{background:var(--red);border-color:var(--red);color:var(--onred)}
+.good{background:var(--teal)!important;border-color:var(--teal)!important;color:var(--bg)!important}
+.bad{border-color:var(--wrong)!important;color:var(--wrong);text-decoration:line-through}
+.sel{border-color:var(--red);background:var(--pink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.play{display:grid;gap:18px;align-content:start}
+.q{font:600 clamp(21px,3vw,27px)/1.4 "Nunito Sans",sans-serif;max-width:36ch;outline:none}
+.q mark{background:var(--pink);color:inherit;padding:1px 6px;border-radius:6px}
+.gap{display:inline-block;min-width:2.6em;border-bottom:3px solid var(--red);text-align:center;line-height:1.1}
+.fb{min-height:52px}.fb b{color:var(--teal)}.fb.no b{color:var(--wrong)}
+.count{font-size:15px;color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 16px}.two>div{display:grid;gap:10px;align-content:start}
+.flip{width:100%;max-width:520px;min-height:210px;text-align:center;background:var(--pink);border-color:var(--pink);border-radius:20px;font:700 40px/1.15 "Baloo 2",sans-serif}
+.flip small{display:block;font:400 15px/1.4 "Nunito Sans",sans-serif;margin-top:8px}
+.slot{min-height:62px;border-bottom:3px solid var(--line);padding-bottom:8px}
+.say{display:grid;grid-template-columns:52px minmax(0,1fr);gap:2px 12px;align-items:start;max-width:720px}.say svg{width:52px;height:52px;grid-row:1/3;border-radius:50%}.say.now svg{outline:4px solid var(--teal)}
+.say p{background:var(--pink);border-radius:4px 16px 16px 16px;padding:10px 14px;grid-column:2}.say.r p{background:var(--bg);border:2px solid var(--line)}
+.say span{font-weight:700;font-size:15px;grid-column:2}.say p{overflow-wrap:break-word}
+.hide p{color:transparent;user-select:none;border-style:dashed}button.say{width:100%;background:none;border:0;padding:0;font-weight:400}
+.cast{display:flex;gap:18px}.cast figure{margin:0;text-align:center;font-weight:700;font-size:15px}.cast svg{display:block;width:84px;height:84px;border-radius:50%;margin-bottom:4px}.cast .now svg{outline:5px solid var(--teal)}
+.lp{display:grid;gap:14px;background:var(--pale);border-radius:18px;padding:18px}.lp .meter{background:var(--line)}
+.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.boxes button{min-height:104px;display:grid;align-content:start;gap:4px;text-align:center;font:700 clamp(18px,5vw,22px)/1.2 "Baloo 2",sans-serif}.boxes small{font:600 14px/1.3 "Nunito Sans",sans-serif;color:var(--soft)}.boxes .good small{color:inherit}.boxes button{padding-inline:8px}
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.mem button{min-height:92px;text-align:center;padding:6px;background:var(--red);border-color:var(--red);color:var(--onred);overflow-wrap:break-word}.mem .up{background:var(--bg);color:inherit}
+.pic svg{display:block;width:180px;height:180px;margin-bottom:14px;border-radius:24px}
+.fields{display:grid;gap:12px}.fields fieldset{border:0;margin:0;padding:0 0 12px;border-bottom:1px dashed var(--line);display:grid;grid-template-columns:130px minmax(0,1fr);gap:8px;align-items:center}.fields legend{float:left;font-weight:700;padding:0}.card{border:2px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:14px}
+.clock{font:700 44px/1 "Baloo 2",sans-serif;color:var(--red)}
+.phone{max-width:460px;border:2px solid var(--line);border-radius:26px;padding:16px;display:grid;gap:12px}.msg{max-width:84%;border-radius:4px 18px 18px 18px;background:var(--pink);padding:10px 14px;justify-self:start}.msg.me{justify-self:end;background:var(--teal);color:var(--bg);border-radius:18px 4px 18px 18px}
+@keyframes pop{from{scale:.94;opacity:.4}}.fb b,.msg:last-of-type,.good{animation:pop .25s}
+table{border-collapse:collapse;width:100%}th,td{text-align:start;padding:9px 10px 9px 0;border-bottom:1px solid var(--line)}th{font-size:15px;color:var(--soft)}
+td:first-child,td:nth-child(3){font-weight:700;color:var(--red)}
+.sum{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 44px}.tips{display:grid;gap:16px;align-content:start}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.form label{display:grid;gap:4px;font-size:15px;font-weight:600}
+.form :is(input,select),textarea,.dict{width:100%;min-height:48px;border:2px solid var(--line);border-radius:10px;background:var(--bg);padding:9px 12px;font-size:17px}
+.dict{max-width:560px}textarea{min-height:200px;line-height:1.6}
+.read{font-size:18px;line-height:1.7;white-space:pre-line}
+h2:focus{outline:none}.end{background:var(--pink)}.big{font:700 clamp(52px,9vw,84px)/1 "Baloo 2",sans-serif}
+.bars{display:grid;gap:8px}.bars div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 4em;gap:12px;align-items:center;font-size:15px}
+.bars i{height:12px;border-radius:6px;background:linear-gradient(var(--teal),var(--teal)) 0/var(--p) 100% no-repeat var(--bg)}
+@media(max-width:700px){header .in,.sum{grid-template-columns:minmax(0,1fr)}header .txt{padding-bottom:0}.two{gap:8px}.two button{padding:8px 10px;font-size:15px}.mem{grid-template-columns:repeat(3,minmax(0,1fr))}.mem button{font-size:15px;min-height:78px}.fields fieldset{grid-template-columns:minmax(0,1fr)}td,th{font-size:15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+:root{--bg:light-dark(#fff,#0a1c21);--ink:light-dark(#0d2f3a,#eaf6f8);--soft:color-mix(in srgb,var(--ink) 74%,var(--bg));--pink:light-dark(#b0e4d2,#13493b);--pale:light-dark(#eefaf6,#0f2c25);--red:light-dark(#1b5a8c,#9accf5);--onred:light-dark(#fff,#0a1c21);--line:light-dark(#74b8a2,#3a7f6b);--sun:light-dark(#cde4f3,#1c3e58)}.picks button{background:var(--bg)}
+@media(max-width:480px){.sum table,.sum th{font-size:14px}.sum th,.sum td{padding-inline:0 6px}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<div class="txt"><p><b>YDL 100, Davet ve teklifler, adres tarifi</b></p><h1>Would you like to meet?</h1>
+<p>Bir arkadaşınızı davet edin, plan yapın ve ona yolu tarif edin.</p>
+<div class="row picks" role="group" aria-label="Arkadaşınıza yolu tarif edin."><button lang="en" data-t="Go straight on!">straight on</button><button lang="en" data-t="Turn left!">left</button><button lang="en" data-t="Turn right!">right</button><button lang="en" data-t="Go over the bridge!">bridge</button></div></div>
+<svg viewBox="0 0 560 430" role="img" aria-label="Buluşma planı yapan iki arkadaş">
+<path d="M40 430V170Q40 60 150 60H410Q520 60 520 170V430Z" fill="#d8eefa"/><path d="M40 344Q280 312 520 344V430H40Z" fill="#86bfa4"/><g transform="translate(200 176) scale(1)"><path d="M44 58h12v32H44z" fill="#7a4326"/><circle cx="50" cy="38" r="28" fill="#4d9a3a"/><circle cx="32" cy="50" r="16" fill="#5fae49"/><circle cx="68" cy="50" r="16" fill="#3f8554"/></g><g transform="translate(288 200) scale(0.7)"><path d="M18 46h64v44H18z" fill="#f3d19c"/><path d="M8 48L50 12l42 36z" fill="#c9252b"/><path d="M42 62h16v28H42z" fill="#7a4326"/><path d="M24 56h12v12H24zM64 56h12v12H64z" fill="#8fd0ea"/></g>
+<g transform="translate(26 178) scale(2.52)"><path d="M22 84Q12 22 50 20Q88 22 78 84Z" fill="#1d1216"/><path d="M12 100Q14 76 50 74Q86 76 88 100Z" fill="#1d8f94"/><path d="M42 62h16v14q-8 7-16 0z" fill="#8d5a3a"/><ellipse cx="50" cy="49" rx="21" ry="24" fill="#8d5a3a"/><path d="M29 50Q28 26 52 26Q72 28 71 50Q60 46 50 36Q42 46 29 50Z" fill="#1d1216"/><circle cx="42" cy="50" r="2.6" fill="#35102b"/><circle cx="58" cy="50" r="2.6" fill="#35102b"/><path d="M42 60q8 7 16 0" fill="none" stroke="#35102b" stroke-width="2.6" stroke-linecap="round"/></g><g transform="translate(286 178) scale(2.52)"><path d="M12 100Q14 76 50 74Q86 76 88 100Z" fill="#2f5aa8"/><path d="M42 62h16v14q-8 7-16 0z" fill="#f0c39c"/><ellipse cx="50" cy="49" rx="21" ry="24" fill="#f0c39c"/><path d="M28 46Q24 20 50 20Q76 20 72 46Q68 34 58 33Q42 36 36 33Q30 38 28 46Z" fill="#7a4a21"/><circle cx="42" cy="50" r="2.6" fill="#35102b"/><circle cx="58" cy="50" r="2.6" fill="#35102b"/><path d="M42 60q8 7 16 0" fill="none" stroke="#35102b" stroke-width="2.6" stroke-linecap="round"/></g>
+<path d="M28 18H248a16 16 0 0 1 16 16V94a16 16 0 0 1-16 16H172L156 140L140 110H28a16 16 0 0 1-16-16V34a16 16 0 0 1 16-16Z" fill="#fff"/><path d="M312 18H532a16 16 0 0 1 16 16V94a16 16 0 0 1-16 16H436L420 140L404 110H312a16 16 0 0 1-16-16V34a16 16 0 0 1 16-16Z" fill="#fff"/>
+<g font-family="'Baloo 2',sans-serif" font-weight="600" font-size="20" fill="#2c1a05" text-anchor="middle"><text x="138" y="58">Would you like to</text><text x="138" y="87">come? I'm lost!</text><text x="422" y="58" id="hi1">Go straight on!</text><text x="422" y="87">I'd love to come.</text></g></svg></div></header>
+<nav class="top" aria-label="İlerleme"><div class="in"><a href="#harita" id="back">Etkinlikler</a><div class="meter" role="img" id="meter"><i></i></div><b id="mt"></b></div></nav>
+<div id="map"></div>
+<main id="main"></main>
+<section class="end"><div class="in"><h2>Sonucunuz</h2><p class="big" id="total">0 puan</p><p id="totaltxt"></p><div class="form"><label for="myname">Adınız<input id="myname" maxlength="18" autocomplete="off"></label></div><div class="bars" id="bars"></div>
+<div class="row"><button class="go" id="copyres">Sonucu kopyala</button><button id="reset">Baştan başla</button></div><p id="resmsg" aria-live="polite">İlerlemeniz yalnızca bu tarayıcıda saklanır.</p></div></section>
+<script>
+const PEOPLE = { // soğuk tonlu kıyafetler
+  Emma: ["f","#35102b","#e0a17a","#08665f"], Jack: ["m","#2a1410","#c07c50","#2f6f9f"], Daniel: ["m","#7a4a21","#f0c39c","#2f5aa8"], Alice: ["f","#c98a2b","#f3cba6","#5a63b0"],
+  "Mr. Wilson": ["m","#8d8791","#eab892","#1f3f56"], Sophie: ["f","#1d1216","#8d5a3a","#1d8f94"], Harry: ["m","#b5522a","#f3cba6","#08665f"], Lucy: ["f","#a33a22","#f3cba6","#2f5aa8"],
+  Grace: ["f","#5b3420","#e0a17a","#2f6f9f"], Professor: ["m","#d9d3d6","#e0a17a","#3a4f7a"], Olivia: ["f","#e2b85a","#f0c39c","#2f6f9f"], Ryan: ["m","#1d1216","#8d5a3a","#1d8f94"], Sarah: ["f","#1d1216","#c07c50","#08665f"]
+};
+const figure = (n, people = PEOPLE) => {
+  const [g, hair, skin, top] = people[n] || ["f", "#35102b", "#e0a17a", "#08665f"];
+  const back = g === "f" ? `<path d="M22 84Q12 22 50 20Q88 22 78 84Z" fill="${hair}"/>` : "";
+  const front = g === "f" ? `<path d="M29 50Q28 26 52 26Q72 28 71 50Q60 46 50 36Q42 46 29 50Z" fill="${hair}"/>` : `<path d="M28 46Q24 20 50 20Q76 20 72 46Q68 34 58 33Q42 36 36 33Q30 38 28 46Z" fill="${hair}"/>`;
+  return `${back}<path d="M12 100Q14 76 50 74Q86 76 88 100Z" fill="${top}"/><path d="M42 62h16v14q-8 7-16 0z" fill="${skin}"/><ellipse cx="50" cy="49" rx="21" ry="24" fill="${skin}"/>${front}<circle cx="42" cy="50" r="2.6" fill="#35102b"/><circle cx="58" cy="50" r="2.6" fill="#35102b"/><path d="M42 60q8 7 16 0" fill="none" stroke="#35102b" stroke-width="2.6" stroke-linecap="round"/>`;
+};
+const an = s => (/^[aeiou]/i.test(s) ? "an " : "a ") + s;
+const WEEK = {"no":10,"title":"Would you like to meet?","boot":() => { const b = document.querySelector(".picks"); b.onclick = e => { const t = e.target.dataset.t; if (!t) return; b.querySelectorAll("button").forEach(x => x.classList.toggle("sel", x === e.target)); document.getElementById("hi1").textContent = t; }; },"stages":[["Kelimelerle başla",["kelimeler","hafiza"]],["İstek, teklif ve davet (Gerunds and Infinitives)",["ozet-a","a-kutular","a-like"]],["Adres tarifi ve a, an, the (Imperatives and Articles)",["ozet-b","b-resim","b-kutular"]],["İki konu birlikte",["cumle","hata","hiz"]],["Dinle ve konuş",["diyalog","dinleme","dikte","canlandir"]],["Kullan",["okuma","mesaj","yazma","test"]]],"parts":[{"id":"kelimeler","type":"cards","name":"Kelime kartları","hint":"Karta dokunun, Türkçesini görün. Bildiklerinizi ayırın, bilmedikleriniz yeniden gelsin.","items":[["invite","davet etmek"],["join","katılmak"],["suggest","önermek"],["decide","karar vermek"],["promise","söz vermek"],["hope","ummak"],["avoid","kaçınmak"],["don't mind","sorun etmemek"],["miss","özlemek"],["keep","sürdürmek"],["go straight on","düz devam etmek"],["turn left","sola dönmek"],["traffic lights","trafik ışıkları"],["corner","köşe"],["bridge","köprü"],["square","meydan"],["crossroads","kavşak"],["roundabout","döner kavşak"],["opposite","karşısında"],["zebra crossing","yaya geçidi"]]},{"id":"hafiza","type":"memory","name":"Hafıza oyunu","hint":"Kartları ikişer ikişer açın. İngilizce kelimeyi Türkçesiyle eşleştirin.","from":"kelimeler","pairs":6},{"id":"ozet-a","type":"summary","name":"Konu özeti: İstek, teklif ve davet","hint":"Etkinliklere geçmeden önce kuralları gözden geçirin.","head":["İşlev","Kalıp","Sonrası","Örnek"],"rows":[["davet","Would you like to…?","yalın fiil","Would you like to join us?"],["teklif","Would you like…?","isim","Would you like some tea?"],["öneri","Let's… / Let's not…","yalın fiil","Let's take a break."],["öneri","Why don't we…?","yalın fiil","Why don't we walk?"],["öneri","How about…?","-ing","How about going out?"]],"tips":[["-ing isteyen fiiller","enjoy, finish, avoid, don't mind, keep, suggest, practise, miss: I enjoy cooking."],["to isteyen fiiller","want, need, decide, plan, hope, promise, would like, learn: I want to learn."],["Edat ve özne","Edattan sonra -ing gelir: good at drawing. Özne olan fiil de -ing alır: Swimming is fun."],["Amaç","Bir şeyi neden yaptığınızı to ile söyleyin: I came here to help you. For help you denmez."],["Kabul ve ret","I'd love to! That sounds great! I'd love to, but I'm busy."]]},{"id":"a-kutular","type":"sort","name":"-ing mi, to mu, yalın mı?","hint":"Renkli bölümden sonra fiil nasıl gelir?","help":"Enjoy, finish: -ing. Want, decide: to. Let's: yalın fiil.","boxes":["-ing","to + fiil","Yalın fiil"],"items":[{"q":"We [enjoy] ___ together.","a":"-ing","why":"We enjoy cooking together."},{"q":"I [want] ___ Spanish.","a":"to + fiil","why":"I want to learn Spanish."},{"q":"[Let's] ___ a taxi.","a":"Yalın fiil","why":"Let's take a taxi."},{"q":"She [decided] ___ a bike.","a":"to + fiil","why":"She decided to buy a bike."},{"q":"He is [good at] ___.","a":"-ing","why":"Edattan sonra: good at dancing."},{"q":"[Why don't we] ___ home?","a":"Yalın fiil","why":"Why don't we walk home?"},{"q":"I [finished] ___ the book.","a":"-ing","why":"I finished reading the book."},{"q":"They [promised] ___ us.","a":"to + fiil","why":"They promised to help us."},{"q":"I [don't mind] ___.","a":"-ing","why":"I don't mind waiting."}]},{"id":"a-like","type":"choice","name":"Like mı, would like mı?","hint":"Genel bir zevk mi, yoksa şu anki bir istek mi?","items":[{"q":"“___ a cup of tea?” “Yes, please.”","a":"Would you like","o":["Do you like","Would you like"],"why":"Şu an teklif ediyor."},{"q":"“___ jazz?” “Yes, I listen to it every day.”","a":"Do you like","o":["Do you like","Would you like"],"why":"Genel zevk soruluyor."},{"q":"I'm hungry. I ___ a sandwich, please.","a":"'d like","o":["like","'d like"],"why":"Şu anki kibar istek."},{"q":"My sister ___ animals. She has three cats.","a":"likes","o":["likes","would like"],"why":"Genel zevk."},{"q":"We ___ to book a table for tonight.","a":"'d like","o":["like","'d like"],"why":"Kibar istek: We'd like to book."}]},{"id":"ozet-b","type":"summary","name":"Konu özeti: Adres tarifi ve a, an, the","hint":"Etkinliklere geçmeden önce kuralları gözden geçirin.","head":["Tarif","Türkçesi","Edat","Türkçesi"],"rows":[["Go straight on.","Düz devam edin.","along","boyunca"],["Turn left at the lights.","Işıklardan sola dönün.","across","karşıdan karşıya"],["Take the second street.","İkinci sokağa girin.","through","içinden geçerek"],["Cross the bridge.","Köprüden geçin.","past","önünden geçip"],["It's on your right.","Sağınızda.","into / out of","içine / dışına"]],"tips":[["Emir cümlesi","Özne yok, doğrudan fiil: Open the door. Olumsuzu: Don't open. Sıfatla: Be careful! Don't be late!"],["a mı, an mı?","Yazılışa değil sese bakın: a university, a European city; an hour, an umbrella."],["the ne zaman?","İkinci kez söylenen ya da tek olan şey: I bought a map. The map is old. The sun. Sıra sayıları: the first street."],["Ne zaman hiçbiri?","Genel çoğul ve sayılamayan: I love music. Ulaşım: by bus. Şehir adı: in London."]]},{"id":"b-resim","type":"choice","name":"Ok nereye gidiyor?","hint":"Haritadaki oka bakın ve doğru edatı ya da tarifi seçin.","items":[{"q":"Walk ___ the street.","a":"along","o":["along","through","into"],"why":"Yol boyunca: along.","pic":"<svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"Soru resmi\"><path d=\"M0 0h100v100H0z\" fill=\"#d9ecf3\"/><path d=\"M34 0h32v100H34z\" fill=\"#fff\"/><path d=\"M50 4v92\" stroke=\"#b7c9d1\" stroke-width=\"2\" stroke-dasharray=\"8 7\"/><g transform=\"translate(2 8) scale(0.3)\"><path d=\"M44 58h12v32H44z\" fill=\"#7a4326\"/><circle cx=\"50\" cy=\"38\" r=\"28\" fill=\"#4d9a3a\"/><circle cx=\"32\" cy=\"50\" r=\"16\" fill=\"#5fae49\"/><circle cx=\"68\" cy=\"50\" r=\"16\" fill=\"#3f8554\"/></g><g transform=\"translate(70 40) scale(0.3)\"><path d=\"M44 58h12v32H44z\" fill=\"#7a4326\"/><circle cx=\"50\" cy=\"38\" r=\"28\" fill=\"#4d9a3a\"/><circle cx=\"32\" cy=\"50\" r=\"16\" fill=\"#5fae49\"/><circle cx=\"68\" cy=\"50\" r=\"16\" fill=\"#3f8554\"/></g><g transform=\"translate(2 64) scale(0.3)\"><path d=\"M44 58h12v32H44z\" fill=\"#7a4326\"/><circle cx=\"50\" cy=\"38\" r=\"28\" fill=\"#4d9a3a\"/><circle cx=\"32\" cy=\"50\" r=\"16\" fill=\"#5fae49\"/><circle cx=\"68\" cy=\"50\" r=\"16\" fill=\"#3f8554\"/></g><path d=\"M58 90V26\" fill=\"none\" stroke=\"#1b5a8c\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M-10 6L0-9L10 6z\" fill=\"#1b5a8c\" transform=\"translate(58 20) rotate(0)\"/></svg>"},{"q":"Go ___ the road at the zebra crossing.","a":"across","o":["past","across","up"],"why":"Karşıdan karşıya: across.","pic":"<svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"Soru resmi\"><path d=\"M0 0h100v100H0z\" fill=\"#d9ecf3\"/><path d=\"M0 32h100v36H0z\" fill=\"#fff\"/><g fill=\"#8fa9b5\"><path d=\"M34 34h6v32h-6zM46 34h6v32h-6zM58 34h6v32h-6z\"/></g><path d=\"M49 90V22\" fill=\"none\" stroke=\"#1b5a8c\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M-10 6L0-9L10 6z\" fill=\"#1b5a8c\" transform=\"translate(49 16) rotate(0)\"/></svg>"},{"q":"Drive ___ the tunnel.","a":"through","o":["over","along","through"],"why":"Tünelin içinden: through.","pic":"<svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"Soru resmi\"><path d=\"M0 0h100v100H0z\" fill=\"#d9ecf3\"/><path d=\"M12 78V48a38 34 0 0 1 76 0v30z\" fill=\"#7d98a5\"/><path d=\"M28 78V54a22 22 0 0 1 44 0v24z\" fill=\"#23424f\"/><path d=\"M0 78h100v22H0z\" fill=\"#fff\"/><path d=\"M50 94V60\" fill=\"none\" stroke=\"#58c6cc\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M-10 6L0-9L10 6z\" fill=\"#58c6cc\" transform=\"translate(50 54) rotate(0)\"/></svg>"},{"q":"Walk ___ the bank.","a":"past","o":["past","into","through"],"why":"Önünden geçip gitmek: past.","pic":"<svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"Soru resmi\"><path d=\"M0 0h100v100H0z\" fill=\"#d9ecf3\"/><path d=\"M30 12h40v40H30z\" fill=\"#7fa6bd\"/><path d=\"M36 20h10v10H36zM54 20h10v10H54zM44 36h12v16H44z\" fill=\"#e6f3f8\"/><path d=\"M0 58h100v26H0z\" fill=\"#fff\"/><path d=\"M8 71h72\" fill=\"none\" stroke=\"#1b5a8c\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M-10 6L0-9L10 6z\" fill=\"#1b5a8c\" transform=\"translate(86 71) rotate(90)\"/></svg>"},{"q":"Go ___ the bridge.","a":"over","o":["under","over","into"],"why":"Köprünün üstünden: over.","pic":"<svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"Soru resmi\"><path d=\"M0 0h100v100H0z\" fill=\"#d9ecf3\"/><path d=\"M0 66h100v34H0z\" fill=\"#8cc8e6\"/><path d=\"M4 68Q50 26 96 68v10Q50 40 4 78z\" fill=\"#7d98a5\"/><path d=\"M10 52Q48 16 82 44\" fill=\"none\" stroke=\"#1b5a8c\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M-10 6L0-9L10 6z\" fill=\"#1b5a8c\" transform=\"translate(87 48) rotate(125)\"/></svg>"},{"q":"Go ___ the building.","a":"into","o":["out of","past","into"],"why":"İçine doğru: into.","pic":"<svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"Soru resmi\"><path d=\"M0 0h100v100H0z\" fill=\"#d9ecf3\"/><path d=\"M44 16h50v66H44z\" fill=\"#7fa6bd\"/><path d=\"M52 40h20v42H52z\" fill=\"#23424f\"/><path d=\"M0 82h100v18H0z\" fill=\"#fff\"/><path d=\"M8 64h42\" fill=\"none\" stroke=\"#1b5a8c\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M-10 6L0-9L10 6z\" fill=\"#1b5a8c\" transform=\"translate(58 64) rotate(90)\"/></svg>"},{"q":"Which one is correct?","a":"Go up the stairs.","o":["Go up the stairs.","Go down the stairs.","Go along the stairs."],"why":"Yukarı: up.","pic":"<svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"Soru resmi\"><path d=\"M0 0h100v100H0z\" fill=\"#d9ecf3\"/><path d=\"M8 90V76h18V62h18V48h18V34h18V20h14v70z\" fill=\"#7d98a5\"/><path d=\"M12 62L58 24\" fill=\"none\" stroke=\"#1b5a8c\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M-10 6L0-9L10 6z\" fill=\"#1b5a8c\" transform=\"translate(64 19) rotate(50)\"/></svg>"},{"q":"Which one is correct?","a":"Turn left.","o":["Turn right.","Go straight on.","Turn left."],"why":"Ok sola dönüyor.","pic":"<svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"Soru resmi\"><path d=\"M0 0h100v100H0z\" fill=\"#d9ecf3\"/><path d=\"M36 40h28v60H36zM0 28h100v26H0z\" fill=\"#fff\"/><path d=\"M50 92V41H22\" fill=\"none\" stroke=\"#1b5a8c\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M-10 6L0-9L10 6z\" fill=\"#1b5a8c\" transform=\"translate(16 41) rotate(-90)\"/></svg>"}]},{"id":"b-kutular","type":"sort","name":"a, an, the ya da hiçbiri","hint":"Renkli ismin önüne ne gelir?","help":"Tekil ve ilk kez mi? Belirli mi? Genel mi? Sese de dikkat edin.","boxes":["a","an","the","–"],"items":[{"q":"He is studying at ___ [university] in Leeds.","a":"a","why":"University y sesiyle başlar."},{"q":"We waited for ___ [hour].","a":"an","why":"Hour kelimesinde h okunmaz."},{"q":"I love ___ [music].","a":"–","why":"Genel ve sayılamaz: tanımlık yok."},{"q":"Take ___ [second street] on the left.","a":"the","why":"Sıra sayısı the ister."},{"q":"I need ___ [umbrella].","a":"an","why":"Ünlü sesle başlar."},{"q":"She goes to work by ___ [bus].","a":"–","why":"By + araç: tanımlık yok."},{"q":"Look at ___ [moon]!","a":"the","why":"Tek olan şey: the."},{"q":"There is ___ [pharmacy] on the corner.","a":"a","why":"İlk kez söyleniyor, tekil."}]},{"id":"cumle","type":"order","name":"Cümle kur","hint":"Kelimelere doğru sırayla dokunun. Geri almak için cümledeki kelimeye dokunun.","items":[{"w":["you","like","would","to join","our team"],"a":["would you like to join our team"],"s":"Would you like to join our team?"},{"w":["we","why","take","don't","the train"],"a":["why don't we take the train"],"s":"Why don't we take the train?"},{"w":["not","spend","let's","all our money"],"a":["let's not spend all our money"],"s":"Let's not spend all our money."},{"w":["go","straight on","at the lights","and turn left"],"a":["go straight on and turn left at the lights"],"s":"Go straight on and turn left at the lights."},{"w":["take","street","the first","on the right"],"a":["take the first street on the right"],"s":"Take the first street on the right."},{"w":["i","how","can","get to","the museum"],"a":["how can i get to the museum"],"s":"How can I get to the museum?"}]},{"id":"hata","type":"hunt","name":"Hata avı","hint":"Her cümlede bir hata var. Önce hatalı yere dokunun, sonra doğrusunu seçin.","items":[{"w":["Let's","to go","to the cinema."],"x":1,"a":"go","o":["going","go","goes"],"why":"Let's sonrası yalın fiil."},{"w":["I","enjoy","to cook","at weekends."],"x":2,"a":"cooking","o":["cook","cooking","cooks"],"why":"Enjoy + -ing."},{"w":["Do you would like","some cake?"],"x":0,"a":"Would you like","o":["Would you like","Are you like","Do you like to"],"why":"Would kendi başına soru olur."},{"w":["You turn","left","at the bank."],"x":0,"a":"Turn","o":["Turn","To turn","Turning"],"why":"Emirde özne söylenmez. Bu bir yol tarifi: Turn left."},{"w":["No park","here!"],"x":0,"a":"Don't park","o":["Not park","Don't park","Don't parking"],"why":"Olumsuz emir: Don't."},{"w":["My sister","is","engineer."],"x":2,"a":"an engineer.","o":["a engineer.","the engineer.","an engineer."],"why":"Tekil meslek a ya da an alır."}]},{"id":"hiz","type":"speed","name":"Hız turu","hint":"60 saniyede kaç cümleyi doğru değerlendirebilirsiniz? Cümle doğruysa Doğru, hatalıysa Yanlış deyin.","seconds":60,"items":[["Let's take a break.",1],["Let's taking a break.",0,"Let's take a break."],["I'd like to go home.",1],["I'd like going home.",0,"I'd like to go home."],["How about eating out?",1],["How about eat out?",0,"How about eating out?"],["I want to sleep.",1],["I want sleeping.",0,"I want to sleep."],["Turn left.",1],["To turn left.",0,"Turn left."],["Don't be late!",1],["Don't late!",0,"Don't be late!"],["It's an hour away.",1],["It's a hour away.",0,"It's an hour away."],["I go to work by car.",1],["I go to work by the car.",0,"I go to work by car."]]},{"id":"diyalog","type":"chat","name":"Diyaloğu tamamla","hint":"Sophie ve Daniel hafta sonunu planlıyor. Soru işaretli boşluğa uyan kelimeyi seçin, sonunda diyaloğu dinleyin.","bank":["Would","don't","Let's","walking"],"lines":[["Sophie","{Would} you like to do something tomorrow?","cheerful"],["Daniel","Yes, I'd love to! Why {don't} we go to the photo exhibition?","enthusiastic"],["Sophie","Great idea! {Let's} meet at eleven.","happy"],["Daniel","OK. How about {walking} there? I enjoy walking.","relaxed"]]},{"id":"dinleme","type":"listen","name":"Oteli bulmak","hint":"Mr. Wilson telefonda oteli soruyor. Önce dinleyin, sonra soruları yanıtlayın. Metin en sonda açılır.","lines":[["Mr. Wilson","Hello. I'm at the station. How can I get to the hotel?","polite"],["Sophie","Go out of the station and cross the road.","clear, helpful"],["Mr. Wilson","Cross the road. OK.","repeating slowly"],["Sophie","Take the second street on the right. We're next to the museum.","clear"],["Mr. Wilson","Is it far?","a little tired"],["Sophie","No, it's a ten-minute walk.","warm"]],"items":[{"q":"Where is Mr. Wilson now?","a":"At the station","o":["At the station","At the museum","At the hotel"],"why":"“I'm at the station.”"},{"q":"Which street should he take?","a":"The second on the right","o":["The first on the left","The second on the right","The second on the left"],"why":"“Take the second street on the right.”"},{"q":"What is next to the hotel?","a":"A museum","o":["A bank","A station","A museum"],"why":"“We're next to the museum.”"}]},{"id":"dikte","type":"dictation","name":"Dinle ve yaz","hint":"Cümleyi dinleyin ve duyduğunuzu yazın. Büyük harf, noktalama ve kısaltma puanı etkilemez.","items":["Would you like to join us?","Let's meet at eleven.","I enjoy taking photos.","Turn left at the traffic lights.","Go past the bank.","It is on the corner."]},{"id":"canlandir","type":"roleplay","name":"Dinle ve canlandır","hint":"Emma yolunu kaybetti, Jack yardım ediyor. Diyaloğu dinleyin, sonra bir rol seçip o kişinin sözlerini siz yüksek sesle söyleyin.","items":[{"t":"Yolu kaybettim","lines":[["Emma","Jack, I'm lost! I'm in front of a big statue.","worried"],["Jack","Don't worry! Walk across the square.","calm, helpful"],["Emma","OK. Now I can see an old bridge.","uncertain"],["Jack","Go over the bridge and turn right.","clear"],["Emma","I can see you! Thank you!","relieved, happy"]]}]},{"id":"okuma","type":"reading","name":"How to find our café","hint":"Metni okuyun, sonra soruları yanıtlayın.","text":"Hi Adam! I'm glad you can come tomorrow. We moved to a new study café, so here are the directions from the station. Please don't take a taxi. Walking takes only twelve minutes. First, come out of the station and walk across the square towards the big statue. Don't turn left at the bus stops. Go along King Street for 200 metres, go past the post office and take the second street on the right. Then, walk up the hill and go through a small park. Turn left at the traffic lights. Be careful when you cross the road! The café is on your right, opposite a flower shop. It has a blue door, so you can't miss it. Don't forget your laptop, and don't be late! Leo","items":[{"q":"Adam should take a taxi.","a":"False","o":["True","False"],"keep":true,"why":"“Please don't take a taxi.”"},{"q":"He should go past the post office.","a":"True","o":["True","False"],"keep":true,"why":"“Go past the post office.”"},{"q":"The café is opposite a bank.","a":"False","o":["True","False"],"keep":true,"why":"“Opposite a flower shop.”"},{"q":"How long does the walk take?","a":"Twelve minutes","o":["Two minutes","Twelve minutes","Twenty minutes"],"why":"“Walking takes only twelve minutes.”"},{"q":"What should he go through?","a":"A small park","o":["A tunnel","A small park","A shop"],"why":"“Go through a small park.”"},{"q":"What colour is the door?","a":"Blue","o":["Blue","Green","White"],"why":"“It has a blue door.”"}]},{"id":"mesaj","type":"message","name":"Harry ile mesajlaş","hint":"Arkadaşınız Harry size yazıyor. En uygun cevabı seçerek konuşmayı sürdürün.","who":"Harry","items":[{"q":"Hey, @! Are you free on Saturday?","a":"Yes! Would you like to do something?","o":["Yes! Do you would like to do something?","Yes! Would you like to do something?","Yes! Would you like do something?"],"why":"Would you like to + fiil."},{"q":"Sure! Any ideas?","a":"How about going to the beach?","o":["How about go to the beach?","How about to go to the beach?","How about going to the beach?"],"why":"How about + -ing."},{"q":"It's too cold for that!","a":"OK. Let's go to a museum.","o":["OK. Let's go to a museum.","OK. Let's to go to a museum.","OK. Let's going to a museum."],"why":"Let's + yalın fiil."},{"q":"Great! I love looking at old cars.","a":"Then why don't we visit the car museum?","o":["Then why don't we visiting the car museum?","Then why don't we visit the car museum?","Then why we don't visit the car museum?"],"why":"Why don't we + yalın fiil."},{"q":"Yes! Should I book the tickets?","a":"Yes, please. I promise to pay you back!","o":["Yes, please. I promise paying you back!","Yes, please. I promise pay you back!","Yes, please. I promise to pay you back!"],"why":"Promise + to."},{"q":"Haha, OK! See you on Saturday!","a":"I'm looking forward to it. Bye!","o":["I'm looking forward to it. Bye!","Yes, please!","I'd like some."],"why":"Doğal bir kapanış."}]},{"id":"yazma","type":"intro","name":"Davet ve yol tarifi","hint":"Bir arkadaşınızı evinize davet edin. Alanları doldurun, metniniz altta oluşsun. Sonra yüksek sesle okuyup kendi cümlelerinizi ekleyin.","fields":[["fr","Arkadaşınızın adı","Tom"],["a","Ne yapmak istersiniz?","have dinner with me",["have dinner with me","watch a film with me","study with me"]],["d","Gün","Saturday",["Friday","Saturday","Sunday"]],["t","Saat","seven o'clock",["two o'clock","five o'clock","seven o'clock"]],["o","İlk adım","go straight on",["go straight on","turn left","turn right","cross the road"]],["b","Neyin önünden geçsin?","bank",["bank","library","post office"]],["n","Kaçıncı sokak?","second",["first","second","third"]],["s","Hangi taraf?","right",["right","left"]],["c","Kapınızın rengi","blue",["blue","green","white"]],["e","Sonra ne yapalım?","go for a walk",["go for a walk","play some music","drink coffee in the garden"]]],"compose":(v, name) => `Hi ${v("fr")}!\n\nWould you like to ${v("a")} on ${v("d")}? Let's meet at my house at ${v("t")}.\n\nIt's easy to find. Come out of the station and ${v("o")}. Then go past the ${v("b")} and take the ${v("n")} street on the ${v("s")}. My house is opposite a small park. It has a ${v("c")} door, so you can't miss it.\n\nAfter that, why don't we ${v("e")}? Don't be late!\n\n${name || "Kate"}`},{"id":"test","type":"choice","name":"Mini test","hint":"İki konunun değerlendirmesi. Her soruda tek doğru cevap var.","items":[{"q":"___ you like to go for a walk?","a":"Would","o":["Do","Would","Are","Will to"],"why":"Davet: Would you like to."},{"q":"Let's ___ the bus. It's cheaper.","a":"take","o":["to take","taking","take","takes"],"why":"Let's + yalın fiil."},{"q":"My father enjoys ___ in the garden.","a":"working","o":["working","to work","work","works"],"why":"Enjoy + -ing."},{"q":"They decided ___ to Scotland.","a":"to move","o":["moving","move","to move","moved"],"why":"Decide + to."},{"q":"Which sentence is correct?","a":"I'd like to sit here.","o":["I'd like sitting here.","I'd like to sit here.","I'd like sit here.","I like to would sit here."],"why":"Would like + to."},{"q":"The train goes ___ a long tunnel.","a":"through","o":["along","through","over","past"],"why":"İçinden: through."},{"q":"She is ___ honest person.","a":"an","o":["a","an","the","–"],"why":"Honest kelimesinde h okunmaz."},{"q":"Take the third street ___ the left.","a":"on","o":["in","at","on","to"],"why":"On the left."},{"q":"I bought a jacket. ___ jacket is blue.","a":"The","o":["A","An","The","–"],"why":"İkinci kez söyleniyor."},{"q":"___ touch that! It's hot!","a":"Don't","o":["Not","No","Don't","Doesn't"],"why":"Olumsuz emir."}]}]};
+
+{
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const KEY = "ydl100-" + WEEK.no;
+let st = { name: "", score: {}, seen: {}, form: {}, text: "" };
+try { st = { ...st, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
+const mix = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const scored = WEEK.parts.filter(p => ["match", "choice", "order", "chat", "hunt", "dictation", "reading", "sort", "form", "listen", "message", "transform"].includes(p.type));
+const LABEL = { summary: "Kısa kurallar", cards: "Dinle ve öğren", memory: "Oyun", match: "Eşleştir", sort: "Sınıflandır", choice: "Seç", order: "Sırala", hunt: "Bul ve düzelt", speed: "Zamana karşı", chat: "Tamamla ve dinle", form: "Dinle ve doldur", listen: "Dinle ve yanıtla", dictation: "Dinle ve yaz", transform: "Dönüştür ve yaz", roleplay: "Dinle ve konuş", reading: "Oku ve yanıtla", message: "Mesajlaş", intro: "Yaz" };
+const ICON = { // 48x48 çizimler
+  summary: '<path d="M8 10h14q2 0 2 3v27q0-3-3-3H8zM40 10H26q-2 0-2 3v27q0-3 3-3h13z"/>', cards: '<rect x="8" y="14" width="22" height="28" rx="4"/><path d="M18 8h18a4 4 0 0 1 4 4v22" fill="none"/>', memory: '<rect x="6" y="6" width="16" height="16" rx="4"/><rect x="26" y="26" width="16" height="16" rx="4"/><rect x="26" y="6" width="16" height="16" rx="4" fill="none"/><rect x="6" y="26" width="16" height="16" rx="4" fill="none"/>',
+  match: '<circle cx="11" cy="14" r="6"/><circle cx="37" cy="34" r="6"/><path d="M17 16l15 15" fill="none"/>', sort: '<path d="M6 24h36l-4 18H10z"/><path d="M24 6v12M18 13l6 6 6-6" fill="none"/>', choice: '<circle cx="24" cy="24" r="17" fill="none"/><path d="M16 24l6 7 11-13" fill="none"/>', order: '<rect x="5" y="8" width="16" height="13" rx="3"/><rect x="25" y="8" width="18" height="13" rx="3" fill="none"/><rect x="5" y="27" width="38" height="13" rx="3"/>',
+  hunt: '<circle cx="20" cy="20" r="13" fill="none"/><path d="M30 30l12 12" fill="none"/><path d="M15 15l10 10M25 15L15 25" fill="none"/>', speed: '<circle cx="24" cy="27" r="16"/><path d="M19 5h10" fill="none"/><path d="M24 27l7-8" class="w" fill="none"/>', chat: '<path d="M5 9h28v19H17l-8 7v-7H5z"/><path d="M38 17h5v19h-4v6l-7-6H20" fill="none"/>', form: '<rect x="9" y="6" width="30" height="37" rx="4"/><path d="M16 17h16M16 25h16M16 33h9" class="w" fill="none"/>',
+  listen: '<path d="M8 30V24a16 16 0 0 1 32 0v6" fill="none"/><rect x="5" y="27" width="10" height="15" rx="4"/><rect x="33" y="27" width="10" height="15" rx="4"/>', transform: '<path d="M8 17h28M29 9l8 8-8 8M40 32H12M19 24l-8 8 8 8" fill="none"/>', dictation: '<path d="M8 40l3-11L33 7l8 8-22 22z"/>', roleplay: '<rect x="17" y="4" width="14" height="24" rx="7"/><path d="M10 22a14 14 0 0 0 28 0M24 36v8" fill="none"/>', reading: '<rect x="8" y="6" width="32" height="37" rx="3"/><path d="M15 16h18M15 23h18M15 30h11" class="w" fill="none"/>', message: '<rect x="12" y="4" width="24" height="41" rx="5"/><path d="M18 15h12M18 22h8" class="w" fill="none"/>', intro: '<circle cx="24" cy="15" r="9"/><path d="M7 43q2-16 17-16t17 16z"/>' };
+const icon = t => `<svg viewBox="0 0 48 48" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><style>.w{stroke:var(--bg)}</style>${ICON[t]}</svg>`;
+const face = n => `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0 0h100v100H0z" fill="#d3eaee"/>${figure(n, WEEK.people)}</svg>`;
+const maxOf = p => p.bank ? p.bank.length : p.items.length;
+
+/* Seslendirme: cihazın kendi İngilizce sesini kullanır. */
+const synth = window.speechSynthesis;
+const speak = (text, rate = .9, done) => {
+  if (!synth) return false;
+  synth.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US"; u.rate = rate;
+  const v = synth.getVoices().find(v => /^en/i.test(v.lang));
+  if (v) u.voice = v;
+  if (done) u.onend = done;
+  synth.speak(u);
+  return true;
+};
+
+/* Hazır ses dosyası varsa onu çalar, yoksa ya da açılmazsa cihazın sesine geçer. */
+const CLIPS = new Set(["canlandir-0-0","canlandir-0-1","canlandir-0-2","canlandir-0-3","canlandir-0-4","diyalog-0","diyalog-1","diyalog-2","diyalog-3","dinleme-0","dinleme-1","dinleme-2","dinleme-3","dinleme-4","dinleme-5","dikte-0","dikte-1","dikte-2","dikte-3","dikte-4","dikte-5"]), player = new Audio();
+let turn = 0;
+const stop = () => { turn++; player.pause(); synth?.cancel(); };
+const say = (key, text, rate = .9, done) => {
+  stop();
+  if (!CLIPS.has(key)) return speak(text, rate, done);
+  const me = turn; let fell = false;
+  const fall = () => { if (me !== turn || fell) return; fell = true; speak(text, rate, done); };
+  player.src = `ses/${String(WEEK.no).padStart(2, "0")}/${key}.mp3`;
+  player.playbackRate = rate < .7 ? .75 : 1;
+  player.onended = () => { if (me === turn) done?.(); };
+  player.onerror = fall;
+  player.play().catch(fall);
+  return true;
+};
+
+/* Bir diyaloğun satırlarını sırayla çalar. on(k) çalan satırı bildirir, bitince -1 verir. */
+let seq = 0;
+const playLines = (key, L, on, rate = .9, from = 0, mute = "") => {
+  const me = ++seq;
+  const go = k => {
+    if (me !== seq) return;
+    if (k >= L.length) { on(-1); return; }
+    on(k);
+    const t = L[k][1].replace(/[{}]/g, ""), next = () => setTimeout(() => go(k + 1), 350);
+    if (L[k][0] === mute) { stop(); setTimeout(next, 1500 + t.length * 75); } else say(`${key}-${k}`, t, rate, next);
+  };
+  go(from);
+};
+const hush = () => { seq++; stop(); };
+/* Dinleme kutusu: konuşanlar, ilerleme, normal ve yavaş çalma */
+const listenBox = (p, el) => {
+  const who = [...new Set(p.lines.map(l => l[0]))];
+  el.innerHTML = `<div class="cast">${who.map(w => `<figure data-w="${esc(w)}">${face(w)}${esc(w)}</figure>`).join("")}</div><div class="meter"><i></i></div><div class="row"><button class="go a">Dinle</button><button class="b">Yavaş dinle</button><button class="c">Durdur</button></div>`;
+  const on = k => { el.querySelectorAll("figure").forEach(f => f.classList.toggle("now", k >= 0 && f.dataset.w === p.lines[k][0])); $(".meter i", el).style.width = (k < 0 ? 100 : k / p.lines.length * 100) + "%"; };
+  $(".a", el).onclick = () => playLines(p.id, p.lines, on); $(".b", el).onclick = () => playLines(p.id, p.lines, on, .6);
+  $(".c", el).onclick = () => { hush(); on(0); el.querySelectorAll("figure").forEach(f => f.classList.remove("now")); };
+};
+const script = p => `<details><summary><b>Konuşmanın metnini göster</b></summary><div class="play" style="margin-top:14px">${p.lines.map((l, k) => bubble(p, l, k)).join("")}</div></details>`;
+const bubble = (p, l, k, html) => { const who = [...new Set(p.lines.map(x => x[0]))]; return `<div class="say${who.indexOf(l[0]) % 2 ? " r" : ""}" data-l="${k}">${face(l[0])}<span>${esc(l[0])}</span><p lang="en">${html ?? esc(l[1].replace(/[{}]/g, ""))}</p></div>`; };
+
+const results = () => {
+  let got = 0, max = 0, n = 0;
+  $("#bars").innerHTML = scored.map(p => {
+    const s = st.score[p.id], m = maxOf(p); max += m;
+    if (s != null) { got += s; n++; }
+    return `<div><span>${esc(p.name)}</span><i style="--p:${s ? s / m * 100 : 0}%"></i><span>${s == null ? "–" : s + " / " + m}</span></div>`;
+  }).join("");
+  $("#total").textContent = `${got} / ${max}`;
+  $("#totaltxt").textContent = n === scored.length ? "Bütün puanlı etkinlikleri tamamladınız. Düşük kalanları tekrar çözebilirsiniz." : `${scored.length} puanlı etkinlikten ${n} tanesini bitirdiniz. İlk denemede doğru yaptığınız her soru 1 puandır.`;
+  const seen = WEEK.parts.filter(p => st.score[p.id] != null || st.seen[p.id]);
+  document.querySelectorAll(".tile").forEach(a => { const id = a.hash.slice(1), p = WEEK.parts.find(p => p.id === id); a.classList.toggle("ok", seen.includes(p)); $("span", a).textContent = st.score[id] != null ? `${st.score[id]} / ${maxOf(p)} doğru` : LABEL[p.type]; });
+  $("#meter i").style.width = seen.length / WEEK.parts.length * 100 + "%"; $("#mt").textContent = `${seen.length} / ${WEEK.parts.length}`; $("#meter").setAttribute("aria-label", `${seen.length} etkinlik tamamlandı`);
+  return { got, max, n };
+};
+const finish = (p, box, score, again) => {
+  hush(); st.score[p.id] = Math.max(score, st.score[p.id] ?? 0); save(); results();
+  const m = maxOf(p);
+  box.innerHTML = `<p class="q" tabindex="-1">${score} / ${m} doğru</p><p>${score === m ? "Harika, hepsini ilk denemede bildiniz." : score >= m * .7 ? "Çok iyi. Kaçırdıklarınız için bir kez daha deneyebilirsiniz." : "Konu özetine kısaca bakıp yeniden deneyin."}</p><div class="row"><button class="go">Tekrar çöz</button></div>`;
+  $("button", box).onclick = again; $(".q", box).focus({ preventScroll: true });
+};
+const markSeen = p => { st.seen[p.id] = 1; save(); results(); };
+const fbk = (box, ok, html) => { const f = $(".fb", box); f.className = "fb" + (ok ? "" : " no"); f.innerHTML = `<b>${ok ? "Doğru." : "Yanlış."}</b> ${html}`; };
+const nextBtn = (box, last, fn) => { const b = document.createElement("button"); b.className = "go"; b.textContent = last ? "Sonucu gör" : "Sıradaki"; b.onclick = fn; $(".nx", box).append(b); b.focus({ preventScroll: true }); };
+const frame = (i, n, q, mid) => `<p class="count">Soru ${i + 1} / ${n}</p><p class="q" lang="en" tabindex="-1">${q}</p>${mid}<p class="fb" aria-live="polite"></p><div class="row nx"></div>`;
+const fmt = q => esc(q).replace(/\[(.+?)\]/g, "<mark>$1</mark>").replace(/___/g, '<span class="gap">&nbsp;</span>');
+
+/* Yazılan cevapları karşılaştırmak için: büyük harf, noktalama ve kısaltma farkını yok sayar. */
+const plain = s => s.replace(/[İI]/g, "i").toLowerCase().replace(/ı/g, "i").replace(/[’‘´`]/g, "'")
+  .replace(/\bcan't\b|\bcannot\b/g, "can not").replace(/\bwon't\b/g, "will not").replace(/'ll\b/g, " will").replace(/'d\b/g, " would").replace(/\b(he|she|it)'s (?=(just|already|never|been|gone|lived|worked|finished|known|lost|visited)\b)/g, "$1 has ").replace(/\b(that|there)'s\b/g, "$1 is").replace(/n't\b/g, " not").replace(/'ve\b/g, " have").replace(/'s got\b/g, " has got").replace(/\bi'm\b/g, "i am").replace(/'re\b/g, " are").replace(/\b(he|she|it|what|where|who|how)'s\b/g, "$1 is").replace(/\b19\b/g, "nineteen")
+  .replace(/[^a-z0-9' ]/g, " ").replace(/\s+/g, " ").trim();
+
+const kinds = {
+  summary(p, box) {
+    box.innerHTML = `<div class="sum"><div><table><thead><tr>${p.head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${p.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div><div class="tips">${p.tips.map(t => `<div><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p></div>`).join("")}</div></div>`;
+  },
+  cards(p, box) {
+    let deck = mix(p.items), known = 0;
+    const draw = () => {
+      if (!deck.length) { markSeen(p); box.innerHTML = `<p class="q">${p.items.length} kelimenin hepsini tamamladınız.</p><div class="row"><button class="go">Yeniden karıştır</button></div>`; $("button", box).onclick = () => kinds.cards(p, box); return; }
+      const [en, tr] = deck[0]; let back = false;
+      box.innerHTML = `<p class="count">${known} / ${p.items.length} kelime tamam</p><button class="flip" aria-live="polite"></button><div class="row"><button class="s">Dinle</button><button class="n">Tekrar gelsin</button><button class="go k">Biliyorum</button></div>`;
+      const f = $(".flip", box), show = () => f.innerHTML = back ? `${esc(tr)}<small lang="en">${esc(en)}</small>` : `<span lang="en">${esc(en)}</span><small>Türkçesi için dokunun</small>`;
+      show(); f.onclick = () => { back = !back; show(); };
+      $(".s", box).onclick = () => say(`${p.id}-${p.items.indexOf(deck[0])}`, en);
+      $(".k", box).onclick = () => { deck.shift(); known++; draw(); };
+      $(".n", box).onclick = () => { deck.push(deck.shift()); draw(); };
+    };
+    draw();
+  },
+  match(p, box) {
+    let a = null, left = p.items.length, miss = new Set();
+    const col = (k, arr) => `<div>${arr.map(i => `<button lang="en" data-k="${k}" data-i="${i}" aria-pressed="false">${esc(p.items[i][k])}</button>`).join("")}</div>`;
+    const ix = p.items.map((_, i) => i);
+    box.innerHTML = `<div class="two">${col(0, ix)}${col(1, mix(ix))}</div><p class="fb" aria-live="polite"></p>`;
+    box.onclick = e => {
+      const b = e.target.closest("button[data-k]"); if (!b || b.disabled) return;
+      if (b.dataset.k === "0") { a?.classList.remove("sel"); a?.setAttribute("aria-pressed", "false"); a = b; b.classList.add("sel"); b.setAttribute("aria-pressed", "true"); return; }
+      if (!a) { $(".fb", box).textContent = "Önce soldan bir ifade seçin."; return; }
+      if (a.dataset.i === b.dataset.i) {
+        for (const x of [a, b]) { x.classList.remove("sel"); x.classList.add("good"); x.disabled = true; }
+        fbk(box, true, ""); a = null;
+        if (!--left) { box.onclick = null; finish(p, box, p.items.length - miss.size, () => kinds.match(p, box)); }
+      } else { miss.add(a.dataset.i); fbk(box, false, "Başka bir cevap deneyin."); }
+    };
+  },
+  choice(p, box, after, again) {
+    let i = 0, score = 0;
+    const draw = () => {
+      const it = p.items[i], o = it.keep ? it.o : mix(it.o);
+      box.innerHTML = frame(i, p.items.length, (it.pic ? `<span class="pic">${it.pic}</span>` : "") + fmt(it.q), `<div class="row op">${o.map(x => `<button lang="en">${esc(x)}</button>`).join("")}</div>`);
+      if (i) $(".q", box).focus({ preventScroll: true });
+      $(".op", box).onclick = e => {
+        const b = e.target.closest("button"); if (!b || b.disabled) return;
+        const ok = b.textContent === it.a; if (ok) score++; else b.classList.add("bad");
+        box.querySelectorAll(".op button").forEach(x => { x.disabled = true; if (x.textContent === it.a) x.classList.add("good"); });
+        const parts = it.a.split(" / "), gaps = box.querySelectorAll(".gap"); gaps.forEach((g, k) => g.textContent = parts[k] ?? it.a);
+        fbk(box, ok, esc(it.why));
+        nextBtn(box, i + 1 === p.items.length, () => ++i < p.items.length ? draw() : (finish(p, box, score, again || (() => kinds.choice(p, box))), after?.()));
+      };
+    };
+    draw();
+  },
+  order(p, box) {
+    let i = 0, score = 0;
+    const draw = () => {
+      const it = p.items[i]; let pick = [], tried = false; const w = it.w;
+      box.innerHTML = `<p class="count">${it.s.endsWith("?") ? "Soru cümlesi" : "Cümle"} ${i + 1} / ${p.items.length}</p><div class="row slot" lang="en" aria-label="Kurduğunuz cümle"></div><div class="row bank" lang="en"></div><p class="fb" aria-live="polite"></p><div class="row nx"><button class="go c">Kontrol et</button></div>`;
+      const show = () => { const b = k => `<button data-k="${k}">${esc(w[k])}</button>`; $(".slot", box).innerHTML = pick.map(b).join(""); $(".bank", box).innerHTML = w.map((_, k) => pick.includes(k) ? "" : b(k)).join(""); };
+      const end = ok => { $(".slot", box).innerHTML = `<span class="q">${esc(it.s)}</span>`; $(".bank", box).innerHTML = ""; $(".bank", box).onclick = null; $(".nx", box).innerHTML = ""; if (ok && !tried) score++; nextBtn(box, i + 1 === p.items.length, () => ++i < p.items.length ? draw() : finish(p, box, score, () => kinds.order(p, box))); };
+      show();
+      $(".bank", box).onclick = e => { const b = e.target.closest("button"); if (b) { pick.push(+b.dataset.k); show(); } };
+      $(".slot", box).onclick = e => { const b = e.target.closest("button"); if (b) { pick = pick.filter(k => k !== +b.dataset.k); show(); } };
+      $(".c", box).onclick = () => {
+        if (pick.length < w.length) { $(".fb", box).textContent = "Önce bütün kelimeleri yerleştirin."; return; }
+        if (it.a.includes(pick.map(k => w[k]).join(" "))) { fbk(box, true, ""); end(true); }
+        else if (!tried) { tried = true; fbk(box, false, "Sıra: özne, fiil, sonra diğerleri. Soruda soru kelimesi başa gelir. Bir kez daha deneyin."); }
+        else { fbk(box, false, "Doğru cümle yukarıda."); end(false); }
+      };
+    };
+    draw();
+  },
+  chat(p, box) {
+    const ans = p.lines.flatMap(l => [...l[1].matchAll(/\{(.+?)\}/g)].map(m => m[1])), used = new Set(), bank = mix(p.bank); let n = 0, score = 0, miss = false;
+    const draw = () => {
+      let g = 0;
+      box.innerHTML = p.lines.map((l, k) => bubble(p, l, k, esc(l[1]).replace(/\{(.+?)\}/g, (_, w) => { const c = g++; return `<span class="gap">${c < n ? w : c === n ? "?" : "&nbsp;"}</span>`; }))).join("") + `<div class="row op">${bank.filter(w => !used.has(w)).map(w => `<button lang="en">${esc(w)}</button>`).join("")}</div><p class="fb" aria-live="polite"></p><div class="row nx"></div>`;
+      if (n === ans.length) { fbk(box, true, "Diyalog tamamlandı."); const b = document.createElement("button"); b.textContent = "Diyaloğu dinle"; b.onclick = () => playLines(p.id, p.lines, k => box.querySelectorAll(".say").forEach((x, j) => x.classList.toggle("now", j === k))); $(".nx", box).append(b); nextBtn(box, true, () => finish(p, box, score, () => kinds.chat(p, box))); return; }
+      $(".op", box).onclick = e => {
+        const b = e.target.closest("button"); if (!b) return;
+        if (b.textContent === ans[n]) { used.add(ans[n]); if (!miss) score++; miss = false; n++; draw(); }
+        else { miss = true; b.classList.add("bad"); fbk(box, false, "Soru işaretli boşluğun önüne ve arkasına yeniden bakın."); }
+      };
+    };
+    draw();
+  },
+  roleplay(p, box) {
+    let d = 0, hide = "";
+    const draw = () => {
+      hush();
+      const it = p.items[d], who = [...new Set(it.lines.map(l => l[0]))];
+      box.innerHTML = `<div class="row"${p.items.length < 2 ? " hidden" : ""}>${p.items.map((x, k) => `<button data-d="${k}" aria-pressed="${k === d}" class="${k === d ? "sel" : ""}">${esc(x.t)}</button>`).join("")}</div><div class="row"><b>Rolünüz:</b>${who.map(w => `<button data-h="${esc(w)}" aria-pressed="${w === hide}" class="${w === hide ? "sel" : ""}">${esc(w)}</button>`).join("")}<button data-h="" class="${hide ? "" : "sel"}">Yalnızca dinle</button></div>${it.lines.map((l, k) => bubble(it, l, k)).join("")}<div class="row"><button class="go" data-all>Diyaloğu başlat</button><button data-slow>Yavaş</button><button data-stop>Durdur</button></div><p class="fb" aria-live="polite">${hide ? "Sıra size gelince konuşma durur. Gizli satırı görmek için üzerine dokunun." : "Tek bir satırı dinlemek için üzerine dokunun."}</p>`;
+      box.querySelectorAll(".say").forEach((x, k) => { x.setAttribute("role", "button"); x.tabIndex = 0; if (it.lines[k][0] === hide) x.classList.add("hide"); });
+    };
+    const on = k => { const L = box.querySelectorAll(".say"); L.forEach((x, j) => x.classList.toggle("now", j === k)); if (k < 0) markSeen(p); else L[k].scrollIntoView({ block: "nearest" }); };
+    box.onclick = e => {
+      const it = p.items[d], line = e.target.closest(".say"), b = e.target.closest("button"), key = `${p.id}-${d}`;
+      if (line) { const k = +line.dataset.l; if (line.classList.contains("hide")) line.classList.remove("hide"); else { hush(); say(`${key}-${k}`, it.lines[k][1]); } return; }
+      if (!b) return; const s = b.dataset;
+      if (s.d) { d = +s.d; hide = ""; draw(); } else if ("h" in s) { hide = s.h; draw(); }
+      else if ("all" in s) playLines(key, it.lines, on, .9, 0, hide); else if ("slow" in s) playLines(key, it.lines, on, .6, 0, hide);
+      else { hush(); box.querySelectorAll(".now").forEach(x => x.classList.remove("now")); }
+    };
+    box.onkeydown = e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches(".say")) { e.preventDefault(); e.target.click(); } };
+    draw();
+  },
+  hunt(p, box) {
+    let i = 0, score = 0;
+    const draw = () => {
+      const it = p.items[i]; let miss = false;
+      box.innerHTML = `<p class="count">Cümle ${i + 1} / ${p.items.length}</p><div class="row wd" lang="en">${it.w.map((w, k) => `<button data-k="${k}">${esc(w)}</button>`).join("")}</div><div class="row op" lang="en"></div><p class="fb" aria-live="polite"></p><div class="row nx"></div>`;
+      $(".wd", box).onclick = e => {
+        const b = e.target.closest("button"); if (!b || b.disabled) return;
+        if (+b.dataset.k !== it.x) { miss = true; fbk(box, false, "Bu bölüm doğru. Hata başka yerde."); return; }
+        box.querySelectorAll(".wd button").forEach(x => x.disabled = true); b.classList.add("bad");
+        $(".fb", box).className = "fb"; $(".fb", box).textContent = "Hatayı buldunuz. Doğrusu hangisi?";
+        $(".op", box).innerHTML = mix(it.o).map(o => `<button>${esc(o)}</button>`).join("");
+        $(".op", box).onclick = e => {
+          const c = e.target.closest("button"); if (!c || c.disabled) return; const ok = c.textContent === it.a;
+          if (!ok) c.classList.add("bad"); box.querySelectorAll(".op button").forEach(x => { x.disabled = true; if (x.textContent === it.a) x.classList.add("good"); });
+          b.className = "good"; b.textContent = it.a; if (ok && !miss) score++; fbk(box, ok, esc(it.why));
+          nextBtn(box, i + 1 === p.items.length, () => ++i < p.items.length ? draw() : finish(p, box, score, () => kinds.hunt(p, box)));
+        };
+      };
+    };
+    draw();
+  },
+  dictation(p, box) {
+    let i = 0, score = 0;
+    const norm = s => plain(s);
+    const draw = () => {
+      const s = p.items[i];
+      box.innerHTML = `<p class="count">Cümle ${i + 1} / ${p.items.length}</p><div class="row"><button class="go a">Dinle</button><button class="b">Yavaş dinle</button></div><form class="play"><label for="dict">Duyduğunuz cümle</label><input class="dict" id="dict" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="row"><button class="go">Kontrol et</button></div></form><p class="fb" aria-live="polite"></p><div class="row nx"></div>`;
+      const hear = r => { if (!say(`${p.id}-${i}`, s, r)) $(".fb", box).textContent = "Bu tarayıcı seslendirmeyi desteklemiyor. Sayfayı Chrome ya da Safari ile açın."; };
+      $(".a", box).onclick = () => hear(.9); $(".b", box).onclick = () => hear(.55);
+      $("form", box).onsubmit = e => {
+        e.preventDefault(); const v = $("#dict").value; if (!v.trim()) { $(".fb", box).textContent = "Önce duyduğunuzu yazın."; return; }
+        const ok = norm(v) === norm(s); if (ok) score++; fbk(box, ok, `<span lang="en">${esc(s)}</span>`);
+        $("form button", box).disabled = true; $("#dict").readOnly = true;
+        nextBtn(box, i + 1 === p.items.length, () => ++i < p.items.length ? draw() : finish(p, box, score, () => kinds.dictation(p, box)));
+      };
+    };
+    draw();
+  },
+  transform(p, box) {
+    let i = 0, score = 0;
+    const draw = () => {
+      const it = p.items[i];
+      box.innerHTML = `<p class="count">Cümle ${i + 1} / ${p.items.length}</p><p class="q" lang="en" tabindex="-1">${esc(it.q)}</p><form class="play"><label for="tr-${p.id}">${esc(p.ask)}</label><input class="dict" id="tr-${p.id}" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="row"><button class="go">Kontrol et</button></div></form><p class="fb" aria-live="polite"></p><div class="row nx"></div>`;
+      const inp = $("input", box); if (i) inp.focus({ preventScroll: true });
+      $("form", box).onsubmit = e => {
+        e.preventDefault(); if (!inp.value.trim()) { $(".fb", box).textContent = "Önce cümleyi yazın."; return; }
+        const ok = [it.a, ...(it.alt || [])].some(a => plain(inp.value) === plain(a)) && !/amn['’]?t/i.test(inp.value); if (ok) score++;
+        fbk(box, ok, `<span lang="en">${esc(it.a)}</span> ${esc(it.why || "")}`); $("form button", box).disabled = true; inp.readOnly = true;
+        nextBtn(box, i + 1 === p.items.length, () => ++i < p.items.length ? draw() : finish(p, box, score, () => kinds.transform(p, box)));
+      };
+    };
+    draw();
+  },
+  reading(p, box) {
+    box.innerHTML = `<div class="sum"><div class="play"><p class="read" lang="en">${esc(p.text)}</p></div><div class="play qs"></div></div>`;
+    kinds.choice(p, $(".qs", box));
+  },
+  memory(p, box) {
+    const src = mix(WEEK.parts.find(x => x.id === p.from).items).slice(0, p.pairs), all = WEEK.parts.find(x => x.id === p.from).items;
+    const cards = mix(src.flatMap((w, i) => [[i, w[0], "en"], [i, w[1], "tr"]])); let open = [], left = p.pairs, moves = 0, busy = false;
+    box.innerHTML = `<p class="count">0 deneme</p><div class="mem">${cards.map((c, k) => `<button data-k="${k}" aria-label="Kapalı kart ${k + 1}">?</button>`).join("")}</div><p class="fb" aria-live="polite"></p><div class="row nx"></div>`;
+    $(".mem", box).onclick = e => {
+      const b = e.target.closest("button"); if (!b || busy || b.classList.contains("up")) return;
+      const c = cards[b.dataset.k]; b.classList.add("up"); b.textContent = c[1]; b.lang = c[2]; b.removeAttribute("aria-label"); open.push([b, c]);
+      if (c[2] === "en") say(`${p.from}-${all.indexOf(src[c[0]])}`, c[1]);
+      if (open.length < 2) return;
+      moves++; $(".count", box).textContent = `${moves} deneme`; const [x, y] = open; open = [];
+      if (x[1][0] === y[1][0]) {
+        for (const z of [x, y]) { z[0].classList.add("good"); z[0].disabled = true; }
+        fbk(box, true, `<span lang="en">${esc(src[c[0]][0])}</span>: ${esc(src[c[0]][1])}`);
+        if (!--left) { markSeen(p); $(".fb", box).textContent = `Bütün çiftleri ${moves} denemede buldunuz.`; const a = document.createElement("button"); a.className = "go"; a.textContent = "Yeni kartlarla oyna"; a.onclick = () => kinds.memory(p, box); $(".nx", box).append(a); }
+      } else { busy = true; setTimeout(() => { for (const z of [x, y]) { z[0].classList.remove("up"); z[0].textContent = "?"; z[0].removeAttribute("lang"); z[0].setAttribute("aria-label", "Kapalı kart"); } busy = false; }, 1100); }
+    };
+  },
+  sort(p, box) {
+    let i = 0, score = 0, miss = false; const items = mix(p.items), got = p.boxes.map(() => []);
+    box.innerHTML = `<p class="count"></p><p class="q" lang="en"></p><div class="boxes">${p.boxes.map((b, k) => `<button lang="en" data-k="${k}">${esc(b)}<small></small></button>`).join("")}</div><p class="fb" aria-live="polite"></p>`;
+    const show = () => { $(".count", box).textContent = `Cümle ${i + 1} / ${items.length}`; $(".q", box).innerHTML = fmt(items[i].q); };
+    show();
+    $(".boxes", box).onclick = e => {
+      const b = e.target.closest("button"); if (!b) return; const k = +b.dataset.k, it = items[i];
+      if (p.boxes[k] !== it.a) { miss = true; fbk(box, false, esc(p.help)); return; }
+      if (!miss) score++; miss = false; got[k].push(it.q.match(/\[(.+?)\]/)[1]); $("small", b).textContent = got[k].join(", ");
+      b.classList.add("good"); setTimeout(() => b.classList.remove("good"), 600); fbk(box, true, esc(it.why));
+      if (++i < items.length) show(); else { $(".boxes", box).onclick = null; setTimeout(() => finish(p, box, score, () => kinds.sort(p, box)), 1600); }
+    };
+  },
+  speed(p, box) {
+    const best = st.best || 0;
+    box.innerHTML = `<p class="q">Hazır mısınız?</p><p>${best ? `Rekorunuz: ${best} doğru.` : "Her doğru karar 1 sayı getirir, yanlışta doğrusu gösterilir."}</p><div class="row"><button class="go">Başlat</button></div>`;
+    $("button", box).onclick = () => {
+      let deck = mix(p.items), n = 0, hit = 0, left = p.seconds;
+      box.innerHTML = `<div class="row"><span class="clock">${left}</span><span class="count"></span></div><p class="q" lang="en"></p><div class="row op"><button data-v="1">Doğru</button><button data-v="0">Yanlış</button></div><p class="fb" aria-live="polite"></p>`;
+      const show = () => { if (n && n % deck.length === 0) deck = mix(deck); $(".q", box).textContent = deck[n % deck.length][0]; $(".count", box).textContent = `${hit} doğru`; }; show();
+      const end = () => { clearInterval(t); if (!box.isConnected) return; st.best = Math.max(best, hit); markSeen(p); box.innerHTML = `<p class="q" tabindex="-1">${n} cümlede ${hit} doğru</p><p>${hit > best ? "Yeni rekorunuz." : `Rekorunuz: ${st.best} doğru.`}</p><div class="row"><button class="go">Tekrar oyna</button></div>`; $("button", box).onclick = () => kinds.speed(p, box); };
+      const t = setInterval(() => { $(".clock", box).textContent = --left; if (left <= 0) end(); }, 1000);
+      kinds.leave = () => { clearInterval(t); kinds.speed(p, box); };
+      $(".op", box).onclick = e => { const b = e.target.closest("button"); if (!b) return; const it = deck[n % deck.length], ok = +b.dataset.v === it[1]; if (ok) hit++; n++; fbk(box, ok, ok ? "" : it[1] ? `“${esc(it[0])}” hatasız.` : `<span lang="en">${esc(it[2])}</span>`); show(); };
+    };
+  },
+  form(p, box) {
+    box.innerHTML = `<div class="lp"></div><form class="card"><h3>${esc(p.card)}</h3><div class="fields" lang="en">${p.items.map((it, i) => `<fieldset><legend>${esc(it.q)}</legend><div class="row">${it.o.map(o => `<button type="button" data-i="${i}" aria-pressed="false">${esc(o)}</button>`).join("")}</div></fieldset>`).join("")}</div><p class="fb" aria-live="polite"></p><div class="row nx"><button class="go">Formu kontrol et</button></div></form>`;
+    listenBox(p, $(".lp", box)); const pick = {};
+    $(".fields", box).onclick = e => { const b = e.target.closest("button"); if (!b || b.disabled) return; pick[b.dataset.i] = b.textContent; b.parentNode.querySelectorAll("button").forEach(x => { x.classList.toggle("sel", x === b); x.setAttribute("aria-pressed", x === b); }); };
+    $("form", box).onsubmit = e => {
+      e.preventDefault(); if (Object.keys(pick).length < p.items.length) { $(".fb", box).textContent = "Önce bütün satırları doldurun. Konuşmayı istediğiniz kadar dinleyebilirsiniz."; return; }
+      const score = p.items.filter((it, i) => pick[i] === it.a).length;
+      box.querySelectorAll(".fields button").forEach(b => { const it = p.items[b.dataset.i]; b.disabled = true; b.classList.remove("sel"); if (b.textContent === it.a) b.classList.add("good"); else if (b.textContent === pick[b.dataset.i]) b.classList.add("bad"); });
+      $(".fb", box).textContent = `${score} / ${p.items.length} bilgi doğru.`; $(".nx", box).innerHTML = ""; $("form", box).insertAdjacentHTML("afterend", script(p));
+      nextBtn(box, true, () => finish(p, box, score, () => kinds.form(p, box)));
+    };
+  },
+  listen(p, box) {
+    box.innerHTML = `<div class="lp"></div><div class="play qs"></div>`;
+    listenBox(p, $(".lp", box)); kinds.choice(p, $(".qs", box), () => box.insertAdjacentHTML("beforeend", script(p)), () => kinds.listen(p, box));
+  },
+  message(p, box) {
+    let i = 0, score = 0; const log = [], me = () => st.name.trim() || "Alex", put = t => t.replace("@", me());
+    const draw = () => {
+      const it = p.items[i], ask = it && put(it.q); if (it) log.push([0, ask]);
+      box.innerHTML = `<div class="phone"><div class="row"><span style="width:44px;height:44px;border-radius:50%;overflow:hidden">${face(p.who)}</span><b>${esc(p.who)}</b></div>${log.map(m => `<p class="msg${m[0] ? " me" : ""}" lang="en">${esc(m[1])}</p>`).join("")}</div><p class="fb" aria-live="polite">Cevabınızı seçin.</p><div class="play op">${mix(it.o).map(o => `<button lang="en" data-o="${esc(o)}">${esc(put(o))}</button>`).join("")}</div><div class="row nx"></div>`;
+      let miss = false;
+      $(".op", box).onclick = e => {
+        const b = e.target.closest("button"); if (!b || b.disabled) return;
+        if (b.dataset.o !== it.a) { miss = true; b.classList.add("bad"); b.disabled = true; fbk(box, false, "Bu cevap uymuyor. Başka birini deneyin."); return; }
+        if (!miss) score++; log.push([1, put(it.a)]); b.classList.add("good"); box.querySelectorAll(".op button").forEach(x => x.disabled = true); fbk(box, true, esc(it.why));
+        nextBtn(box, i + 1 === p.items.length, () => ++i < p.items.length ? draw() : finish(p, box, score, () => kinds.message(p, box)));
+      };
+    };
+    draw();
+  },
+  intro(p, box) {
+    const F = p.fields;
+    box.innerHTML = `<div class="form">${F.map(([k, l, e, o]) => `<label for="f-${k}">${esc(l)}${o ? `<select id="f-${k}" data-f="${k}">${o.map(x => `<option>${esc(x)}</option>`).join("")}</select>` : `<input id="f-${k}" data-f="${k}" maxlength="40" autocomplete="off" placeholder="${esc(e)}" ${/age/.test(k) ? 'inputmode="numeric"' : ""}>`}</label>`).join("")}</div><label for="mytext"><b>Metniniz</b></label><textarea id="mytext" lang="en" spellcheck="false"></textarea><div class="row"><button class="go c">Metni kopyala</button><button class="m">Alanlardan yeniden oluştur</button></div><p class="fb" aria-live="polite">Boş bıraktığınız alanlarda örnek bilgiler görünür.</p>`;
+    const T = $("textarea", box), make = () => {
+      T.value = p.compose(k => (st.form[k] || "").trim() || F.find(f => f[0] === k)[2], st.name.trim());
+    };
+    box.querySelectorAll("[data-f]").forEach(e => { if (st.form[e.dataset.f]) e.value = st.form[e.dataset.f]; e.oninput = () => { st.form[e.dataset.f] = e.value; if (!st.text) make(); else $(".fb", box).textContent = "Metni elle değiştirdiniz. Yeni bilgileri almak için yeniden oluşturun."; save(); }; });
+    T.oninput = () => { st.text = T.value; markSeen(p); };
+    if (st.text) T.value = st.text; else make();
+    kinds.rename = () => { if (!st.text) make(); };
+    $(".m", box).onclick = () => { st.text = ""; save(); make(); $(".fb", box).textContent = "Metin alanlardaki bilgilerle yenilendi."; };
+    $(".c", box).onclick = () => { copy(T.value, $(".fb", box), T); markSeen(p); };
+  }
+};
+const copy = async (t, msg, area) => { try { await navigator.clipboard.writeText(t); msg.textContent = "Kopyalandı."; } catch { area?.select(); msg.textContent = area ? "Metin seçildi, kopyala komutunu kullanın." : t; } };
+
+const byId = id => WEEK.parts.find(p => p.id === id), order = WEEK.stages.flatMap(s => s[1]);
+$("#map").innerHTML = WEEK.stages.map(s => `<section class="stage"><div class="in"><h2>${esc(s[0])}</h2><div class="tiles">${s[1].map(id => `<a class="tile" href="#${id}">${icon(byId(id).type)}<b>${esc(byId(id).name)}</b><span></span></a>`).join("")}</div></div></section>`).join("");
+$("#main").innerHTML = order.map((id, i) => { const p = byId(id), a = order[i - 1], b = order[i + 1]; return `<section class="act" id="act-${id}"><div class="in"><div><h2 tabindex="-1">${esc(p.name)}</h2><p class="hint">${esc(p.hint)}</p></div><div class="panel"><div class="play" id="p-${id}"></div></div><div class="foot"><a href="#${a || "harita"}">${a ? "Önceki: " + esc(byId(a).name) : "Etkinlikler"}</a><a href="#${b || "sonuc"}">${b ? "Sonraki: " + esc(byId(b).name) : "Sonucunuz"}</a></div></div></section>`; }).join("");
+for (const p of WEEK.parts) kinds[p.type](p, $(`#p-${p.id}`));
+const route = first => {
+  hush(); kinds.leave?.(); kinds.leave = null;
+  const id = location.hash.slice(1), p = byId(id);
+  document.body.classList.toggle("on", !!p); document.querySelectorAll(".act").forEach(x => x.classList.toggle("cur", x.id === "act-" + id));
+  if (p) { scrollTo(0, 0); $(`#act-${id} h2`).focus({ preventScroll: true }); if (p.type === "summary") markSeen(p); }
+  else if (id === "sonuc") $(".end").scrollIntoView(); else if (first !== true) $("#map").scrollIntoView();
+};
+addEventListener("hashchange", route);
+const N = $("#myname"), greet = () => WEEK.greet?.(st.name.trim());
+if (!st.name) try { st.name = localStorage.getItem("ydl100-ad") || ""; } catch {}
+N.value = st.name; greet(); kinds.rename?.();
+N.oninput = () => { st.name = N.value; save(); try { localStorage.setItem("ydl100-ad", st.name); } catch {} greet(); kinds.rename?.(); };
+WEEK.boot?.();
+$("#copyres").onclick = () => { const r = results(); copy(`YDL 100, ${WEEK.title}\nAd: ${st.name || "-"}\nPuan: ${r.got} / ${r.max}\nTamamlanan etkinlik: ${r.n} / ${scored.length}\n` + scored.map(p => `${p.name}: ${st.score[p.id] ?? "-"} / ${maxOf(p)}`).join("\n"), $("#resmsg")); };
+let sure = false;
+$("#reset").onclick = e => { if (!sure) { sure = true; e.target.textContent = "Tüm puanlar silinsin mi? Evet, sil"; return; } st = { name: "", score: {}, seen: {}, form: {}, text: "" }; save(); location.reload(); };
+results(); route(true);
+}
+</script>
+</body>
+</html>

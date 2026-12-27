@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Do you like cooking? | YDL 100</title>
+<meta name="claude:search" content="Interactive English lesson page for Turkish speakers (YDL 100): Do you like cooking? Word cards, picture quizzes, sorting, sentence building, recorded dialogues, dictation, a chat simulation, a writing task and a scored quiz.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito+Sans:wght@400;600;700&family=Patrick+Hand&display=swap">
+<style>
+:root{color-scheme:light dark;--teal:light-dark(#08665f,#6fd9cd);--wrong:light-dark(#5b3f9e,#c3b1f5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2","Trebuchet MS",sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,52px)}h2{font-size:clamp(27px,4vw,36px)}h3{font-size:20px}
+p{margin:0;max-width:68ch}
+.in{max-width:1120px;margin:auto;padding-inline:max(16px,4vw)}
+header{background:var(--pink)}
+header .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px 40px;align-items:end;padding-top:clamp(24px,4vw,48px)}
+header .txt{padding-bottom:clamp(24px,4vw,48px);display:grid;gap:16px;align-self:center}
+header svg{display:block;width:100%;height:auto}
+ .top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding-block:8px}
+.top a{color:inherit;font-weight:700;text-decoration:none;padding:11px 0}
+.meter{height:12px;border-radius:6px;background:var(--pink)}.meter i{display:block;height:100%;width:0;border-radius:6px;background:var(--teal);transition:width .4s}
+body.on #back::before{content:"";display:inline-block;width:9px;height:9px;border:solid;border-width:0 0 3px 3px;rotate:45deg;margin:0 8px 1px 2px}
+body.on header,body.on #map,body.on .end{display:none}body:not(.on) .act{display:none}.act{display:none}.act.cur{display:block}
+#map h2{margin-bottom:14px}.stage{padding-block:26px}.stage:nth-child(even){background:var(--pale)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,235px),1fr));gap:14px}
+.tile{display:grid;grid-template-columns:58px minmax(0,1fr);gap:2px 14px;align-items:center;padding:14px;border-radius:18px;background:var(--pink);color:inherit;text-decoration:none;min-height:96px;transition:translate .15s}
+.stage:nth-child(4n+2) .tile{background:var(--sun)}.stage:nth-child(4n+3) .tile{background:light-dark(#bfe6e0,#0f4a45)}.stage:nth-child(4n+4) .tile{background:light-dark(#d9e3f7,#26375e)}
+.tile:hover{translate:0 -3px}.tile svg{width:58px;height:58px;grid-row:span 2}.tile b{font:700 19px/1.15 "Baloo 2",sans-serif;align-self:end}.tile span{font-size:15px;align-self:start}
+.tile.ok b::after{content:"";display:inline-block;width:9px;height:15px;border:solid var(--teal);border-width:0 4px 4px 0;rotate:42deg;margin-left:10px}
+.panel{background:var(--bg);border-radius:22px;padding:clamp(16px,3vw,34px)}
+.act{min-height:calc(100vh - 62px);background:var(--pink)}.act>.in{max-width:900px}
+.foot{display:flex;justify-content:space-between;gap:10px}.foot a{color:inherit;font-weight:700;padding:12px 0;text-decoration:none}.foot a:last-child{text-align:right}.foot a{flex:1 1 0;min-width:0}@media(max-width:350px){.act td,.act th{font-size:12px;padding-inline:3px}}
+.act,.end{padding-block:clamp(24px,4vw,48px)}
+section>.in{display:grid;gap:18px}.act .hint{margin-top:6px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{min-height:46px;padding:9px 18px;border:2px solid var(--line);border-radius:12px;background:var(--bg);font-weight:600;cursor:pointer;text-align:start;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+button:hover:not(:disabled){border-color:var(--red)}button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.go{background:var(--red);border-color:var(--red);color:var(--onred)}
+.good{background:var(--teal)!important;border-color:var(--teal)!important;color:var(--bg)!important}
+.bad{border-color:var(--wrong)!important;color:var(--wrong);text-decoration:line-through}
+.sel{border-color:var(--red);background:var(--pink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.play{display:grid;gap:18px;align-content:start}
+.q{font:600 clamp(21px,3vw,27px)/1.4 "Nunito Sans",sans-serif;max-width:36ch;outline:none}
+.q mark{background:var(--pink);color:inherit;padding:1px 6px;border-radius:6px}
+.gap{display:inline-block;min-width:2.6em;border-bottom:3px solid var(--red);text-align:center;line-height:1.1}
+.fb{min-height:52px}.fb b{color:var(--teal)}.fb.no b{color:var(--wrong)}
+.count{font-size:15px;color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 16px}.two>div{display:grid;gap:10px;align-content:start}
+.flip{width:100%;max-width:520px;min-height:210px;text-align:center;background:var(--pink);border-color:var(--pink);border-radius:20px;font:700 40px/1.15 "Baloo 2",sans-serif}
+.flip small{display:block;font:400 15px/1.4 "Nunito Sans",sans-serif;margin-top:8px}
+.slot{min-height:62px;border-bottom:3px solid var(--line);padding-bottom:8px}
+.say{display:grid;grid-template-columns:52px minmax(0,1fr);gap:2px 12px;align-items:start;max-width:720px}.say svg{width:52px;height:52px;grid-row:1/3;border-radius:50%}.say.now svg{outline:4px solid var(--teal)}
+.say p{background:var(--pink);border-radius:4px 16px 16px 16px;padding:10px 14px;grid-column:2}.say.r p{background:var(--bg);border:2px solid var(--line)}
+.say span{font-weight:700;font-size:15px;grid-column:2}.say p{overflow-wrap:break-word}
+.hide p{color:transparent;user-select:none;border-style:dashed}button.say{width:100%;background:none;border:0;padding:0;font-weight:400}
+.cast{display:flex;gap:18px}.cast figure{margin:0;text-align:center;font-weight:700;font-size:15px}.cast svg{display:block;width:84px;height:84px;border-radius:50%;margin-bottom:4px}.cast .now svg{outline:5px solid var(--teal)}
+.lp{display:grid;gap:14px;background:var(--pale);border-radius:18px;padding:18px}.lp .meter{background:var(--line)}
+.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.boxes button{min-height:104px;display:grid;align-content:start;gap:4px;text-align:center;font:700 clamp(18px,5vw,22px)/1.2 "Baloo 2",sans-serif}.boxes small{font:600 14px/1.3 "Nunito Sans",sans-serif;color:var(--soft)}.boxes .good small{color:inherit}.boxes button{padding-inline:8px}
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.mem button{min-height:92px;text-align:center;padding:6px;background:var(--red);border-color:var(--red);color:var(--onred);overflow-wrap:break-word}.mem .up{background:var(--bg);color:inherit}
+.pic svg{display:block;width:180px;height:180px;margin-bottom:14px;border-radius:24px}
+.fields{display:grid;gap:12px}.fields fieldset{border:0;margin:0;padding:0 0 12px;border-bottom:1px dashed var(--line);display:grid;grid-template-columns:130px minmax(0,1fr);gap:8px;align-items:center}.fields legend{float:left;font-weight:700;padding:0}.card{border:2px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:14px}
+.clock{font:700 44px/1 "Baloo 2",sans-serif;color:var(--red)}
+.phone{max-width:460px;border:2px solid var(--line);border-radius:26px;padding:16px;display:grid;gap:12px}.msg{max-width:84%;border-radius:4px 18px 18px 18px;background:var(--pink);padding:10px 14px;justify-self:start}.msg.me{justify-self:end;background:var(--teal);color:var(--bg);border-radius:18px 4px 18px 18px}
+@keyframes pop{from{scale:.94;opacity:.4}}.fb b,.msg:last-of-type,.good{animation:pop .25s}
+table{border-collapse:collapse;width:100%}th,td{text-align:start;padding:9px 10px 9px 0;border-bottom:1px solid var(--line)}th{font-size:15px;color:var(--soft)}
+td:first-child,td:nth-child(3){font-weight:700;color:var(--red)}
+.sum{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 44px}.tips{display:grid;gap:16px;align-content:start}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.form label{display:grid;gap:4px;font-size:15px;font-weight:600}
+.form :is(input,select),textarea,.dict{width:100%;min-height:48px;border:2px solid var(--line);border-radius:10px;background:var(--bg);padding:9px 12px;font-size:17px}
+.dict{max-width:560px}textarea{min-height:200px;line-height:1.6}
+.read{font-size:18px;line-height:1.7;white-space:pre-line}
+h2:focus{outline:none}.end{background:var(--pink)}.big{font:700 clamp(52px,9vw,84px)/1 "Baloo 2",sans-serif}
+.bars{display:grid;gap:8px}.bars div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 4em;gap:12px;align-items:center;font-size:15px}
+.bars i{height:12px;border-radius:6px;background:linear-gradient(var(--teal),var(--teal)) 0/var(--p) 100% no-repeat var(--bg)}
+@media(max-width:700px){header .in,.sum{grid-template-columns:minmax(0,1fr)}header .txt{padding-bottom:0}.two{gap:8px}.two button{padding:8px 10px;font-size:15px}.mem{grid-template-columns:repeat(3,minmax(0,1fr))}.mem button{font-size:15px;min-height:78px}.fields fieldset{grid-template-columns:minmax(0,1fr)}td,th{font-size:15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+:root{--bg:light-dark(#fff,#0a1c21);--ink:light-dark(#0d2f3a,#eaf6f8);--soft:color-mix(in srgb,var(--ink) 74%,var(--bg));--pink:light-dark(#c4dfe0,#1d464a);--pale:light-dark(#f0f7f7,#12292c);--red:light-dark(#1b5a8c,#9accf5);--onred:light-dark(#fff,#0a1c21);--line:light-dark(#82aeb1,#42757a);--sun:light-dark(#c5d9f1,#1f3d62)}.picks button{background:var(--bg)}
+@media(max-width:480px){.sum table,.sum th{font-size:14px}.sum th,.sum td{padding-inline:0 6px}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<div class="txt"><p><b>YDL 100, Sevilen şeyler ve miktarlar</b></p><h1>Do you like cooking?</h1>
+<p>Sevdiğiniz ve sevmediğiniz şeyleri anlatın, sonra alışveriş listenizi hazırlayın.</p>
+<div class="row picks" role="group" aria-label="Neyi seversiniz?"><button lang="en" data-t="Yes, I love cooking!">cooking</button><button lang="en" data-t="I like shopping.">shopping</button><button lang="en" data-t="I love making pizza!">pizza</button><button lang="en" data-t="I enjoy eating!">eating</button></div></div>
+<svg viewBox="0 0 560 430" role="img" aria-label="Mutfakta yemek planı yapan iki arkadaş">
+<path d="M40 430V170Q40 60 150 60H410Q520 60 520 170V430Z" fill="#dbe6fa"/><path d="M40 344Q280 312 520 344V430H40Z" fill="#88aab0"/><g transform="translate(204 250) scale(0.7)"><path d="M10 62L74 26q16 10 16 36v26H10z" fill="#ffd23a"/><path d="M10 62h80v26H10z" fill="#f0b81c"/><circle cx="30" cy="75" r="6" fill="#d19a0c"/><circle cx="62" cy="77" r="7" fill="#d19a0c"/><circle cx="66" cy="48" r="5" fill="#e0a812"/></g><g transform="translate(286 246) scale(0.7)"><circle cx="50" cy="58" r="31" fill="#d9372a"/><path d="M50 34l-16-8 12-2 4-10 4 10 12 2z" fill="#4d9a3a"/></g>
+<g transform="translate(26 178) scale(2.52)"><path d="M22 84Q12 22 50 20Q88 22 78 84Z" fill="#35102b"/><path d="M12 100Q14 76 50 74Q86 76 88 100Z" fill="#08665f"/><path d="M42 62h16v14q-8 7-16 0z" fill="#e0a17a"/><ellipse cx="50" cy="49" rx="21" ry="24" fill="#e0a17a"/><path d="M29 50Q28 26 52 26Q72 28 71 50Q60 46 50 36Q42 46 29 50Z" fill="#35102b"/><circle cx="42" cy="50" r="2.6" fill="#35102b"/><circle cx="58" cy="50" r="2.6" fill="#35102b"/><path d="M42 60q8 7 16 0" fill="none" stroke="#35102b" stroke-width="2.6" stroke-linecap="round"/></g><g transform="translate(286 178) scale(2.52)"><path d="M12 100Q14 76 50 74Q86 76 88 100Z" fill="#2f6f9f"/><path d="M42 62h16v14q-8 7-16 0z" fill="#c07c50"/><ellipse cx="50" cy="49" rx="21" ry="24" fill="#c07c50"/><path d="M28 46Q24 20 50 20Q76 20 72 46Q68 34 58 33Q42 36 36 33Q30 38 28 46Z" fill="#2a1410"/><circle cx="42" cy="50" r="2.6" fill="#35102b"/><circle cx="58" cy="50" r="2.6" fill="#35102b"/><path d="M42 60q8 7 16 0" fill="none" stroke="#35102b" stroke-width="2.6" stroke-linecap="round"/></g>
+<path d="M28 18H248a16 16 0 0 1 16 16V94a16 16 0 0 1-16 16H172L156 140L140 110H28a16 16 0 0 1-16-16V34a16 16 0 0 1 16-16Z" fill="#fff"/><path d="M312 18H532a16 16 0 0 1 16 16V94a16 16 0 0 1-16 16H436L420 140L404 110H312a16 16 0 0 1-16-16V34a16 16 0 0 1 16-16Z" fill="#fff"/>
+<g font-family="'Baloo 2',sans-serif" font-weight="600" font-size="20" fill="#2c1a05" text-anchor="middle"><text x="138" y="58">Do you like</text><text x="138" y="87">cooking?</text><text x="422" y="58" id="hi1">Yes, I love cooking!</text><text x="422" y="87">We need some eggs.</text></g></svg></div></header>
+<nav class="top" aria-label="İlerleme"><div class="in"><a href="#harita" id="back">Etkinlikler</a><div class="meter" role="img" id="meter"><i></i></div><b id="mt"></b></div></nav>
+<div id="map"></div>
+<main id="main"></main>
+<section class="end"><div class="in"><h2>Sonucunuz</h2><p class="big" id="total">0 puan</p><p id="totaltxt"></p><div class="form"><label for="myname">Adınız<input id="myname" maxlength="18" autocomplete="off"></label></div><div class="bars" id="bars"></div>
+<div class="row"><button class="go" id="copyres">Sonucu kopyala</button><button id="reset">Baştan başla</button></div><p id="resmsg" aria-live="polite">İlerlemeniz yalnızca bu tarayıcıda saklanır.</p></div></section>
+<script>
+const PEOPLE = { // soğuk tonlu kıyafetler
+  Emma: ["f","#35102b","#e0a17a","#08665f"], Jack: ["m","#2a1410","#c07c50","#2f6f9f"], Daniel: ["m","#7a4a21","#f0c39c","#2f5aa8"], Alice: ["f","#c98a2b","#f3cba6","#5a63b0"],
+  "Mr. Wilson": ["m","#8d8791","#eab892","#1f3f56"], Sophie: ["f","#1d1216","#8d5a3a","#1d8f94"], Harry: ["m","#b5522a","#f3cba6","#08665f"], Lucy: ["f","#a33a22","#f3cba6","#2f5aa8"],
+  Grace: ["f","#5b3420","#e0a17a","#2f6f9f"], Professor: ["m","#d9d3d6","#e0a17a","#3a4f7a"], Olivia: ["f","#e2b85a","#f0c39c","#2f6f9f"], Ryan: ["m","#1d1216","#8d5a3a","#1d8f94"], Sarah: ["f","#1d1216","#c07c50","#08665f"]
+};
+const figure = (n, people = PEOPLE) => {
+  const [g, hair, skin, top] = people[n] || ["f", "#35102b", "#e0a17a", "#08665f"];
+  const back = g === "f" ? `<path d="M22 84Q12 22 50 20Q88 22 78 84Z" fill="${hair}"/>` : "";
+  const front = g === "f" ? `<path d="M29 50Q28 26 52 26Q72 28 71 50Q60 46 50 36Q42 46 29 50Z" fill="${hair}"/>` : `<path d="M28 46Q24 20 50 20Q76 20 72 46Q68 34 58 33Q42 36 36 33Q30 38 28 46Z" fill="${hair}"/>`;
+  return `${back}<path d="M12 100Q14 76 50 74Q86 76 88 100Z" fill="${top}"/><path d="M42 62h16v14q-8 7-16 0z" fill="${skin}"/><ellipse cx="50" cy="49" rx="21" ry="24" fill="${skin}"/>${front}<circle cx="42" cy="50" r="2.6" fill="#35102b"/><circle cx="58" cy="50" r="2.6" fill="#35102b"/><path d="M42 60q8 7 16 0" fill="none" stroke="#35102b" stroke-width="2.6" stroke-linecap="round"/>`;
+};
+const an = s => (/^[aeiou]/i.test(s) ? "an " : "a ") + s;
+const WEEK = {"no":6,"title":"Do you like cooking?","boot":() => { const b = document.querySelector(".picks"); b.onclick = e => { const t = e.target.dataset.t; if (!t) return; b.querySelectorAll("button").forEach(x => x.classList.toggle("sel", x === e.target)); document.getElementById("hi1").textContent = t; }; },"stages":[["Kelimelerle başla",["kelimeler","hafiza"]],["Like, love, enjoy, hate (Verb + -ing)",["ozet-a","a-resim","a-kutular"]],["Some, any, much, many (Countable and Uncountable Nouns)",["ozet-b","b-kutular","b-someany"]],["İki konu birlikte",["cumle","hata","hiz"]],["Dinle ve konuş",["diyalog","dinleme","dikte","canlandir"]],["Kullan",["okuma","mesaj","yazma","test"]]],"parts":[{"id":"kelimeler","type":"cards","name":"Kelime kartları","hint":"Karta dokunun, Türkçesini görün. Bildiklerinizi ayırın, bilmedikleriniz yeniden gelsin.","items":[["reading novels","roman okumak"],["listening to music","müzik dinlemek"],["watching films","film izlemek"],["playing chess","satranç oynamak"],["cooking","yemek pişirmek"],["shopping","alışveriş yapmak"],["travelling","seyahat etmek"],["swimming","yüzmek"],["painting","resim yapmak"],["taking photos","fotoğraf çekmek"],["bread","ekmek"],["cheese","peynir"],["butter","tereyağı"],["sugar","şeker"],["rice","pirinç"],["salt","tuz"],["egg","yumurta"],["tomato","domates"],["banana","muz"],["onion","soğan"]]},{"id":"hafiza","type":"memory","name":"Hafıza oyunu","hint":"Kartları ikişer ikişer açın. İngilizce kelimeyi Türkçesiyle eşleştirin.","from":"kelimeler","pairs":6},{"id":"ozet-a","type":"summary","name":"Konu özeti: Like, love, enjoy, hate","hint":"Etkinliklere geçmeden önce kuralları gözden geçirin.","head":["Fiil","Anlamı","İsimle","Fiil + -ing"],"rows":[["love","bayılmak","I love pizza.","I love dancing."],["like","sevmek","She likes tea.","She likes reading."],["enjoy","keyif almak","We enjoy music.","We enjoy walking."],["don't mind","sorun etmemek","I don't mind rain.","I don't mind waiting."],["dislike","sevmemek","He dislikes milk.","He dislikes shopping."],["hate","nefret etmek","They hate traffic.","They hate cooking."]],"tips":[["-ing nasıl eklenir?","read, reading. dance, dancing (e düşer). swim, swimming (son harf çiftlenir). study, studying (y düşmez)."],["He, she, it ile -s","She likes swimming. He hates waiting. Takı ilk fiile gelir."],["Olumsuz ve soru","I don't like cooking. Does she like cooking? Does varsa like yalın kalır."],["To kullanmayın","Bu derste love, like, enjoy ve hate sonrasında -ing kullanıyoruz. Enjoy sonrasında to hiç gelmez."]]},{"id":"a-resim","type":"choice","name":"Seviyor mu?","hint":"İki kalp love, bir kalp like, çarpı hate demek. Doğru cümleyi seçin.","items":[{"q":"Jack and pizza","a":"He loves pizza.","o":["He loves pizza.","He hates pizza.","He love pizza."],"why":"İki kalp ve he: loves.","pic":"<svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"Soru resmi\"><path d=\"M0 0h100v100H0z\" fill=\"#d9ecf3\"/><g transform=\"translate(-6 30) scale(0.7)\"><path d=\"M12 100Q14 76 50 74Q86 76 88 100Z\" fill=\"#2f6f9f\"/><path d=\"M42 62h16v14q-8 7-16 0z\" fill=\"#c07c50\"/><ellipse cx=\"50\" cy=\"49\" rx=\"21\" ry=\"24\" fill=\"#c07c50\"/><path d=\"M28 46Q24 20 50 20Q76 20 72 46Q68 34 58 33Q42 36 36 33Q30 38 28 46Z\" fill=\"#2a1410\"/><circle cx=\"42\" cy=\"50\" r=\"2.6\" fill=\"#35102b\"/><circle cx=\"58\" cy=\"50\" r=\"2.6\" fill=\"#35102b\"/><path d=\"M42 60q8 7 16 0\" fill=\"none\" stroke=\"#35102b\" stroke-width=\"2.6\" stroke-linecap=\"round\"/></g><g transform=\"translate(50 42) scale(0.46)\"><path d=\"M50 92L12 28q38-22 76 0z\" fill=\"#ffd23a\"/><path d=\"M12 28q38-22 76 0l-5 9q-33-18-66 0z\" fill=\"#c98f52\"/><circle cx=\"40\" cy=\"46\" r=\"7\" fill=\"#c9252b\"/><circle cx=\"61\" cy=\"48\" r=\"7\" fill=\"#c9252b\"/><circle cx=\"50\" cy=\"67\" r=\"6\" fill=\"#c9252b\"/></g><path transform=\"translate(64 8) scale(1)\" d=\"M0 5C-3-3-14-1-11 8Q-8 15 0 20Q8 15 11 8C14-1 3-3 0 5Z\" fill=\"#d11f4f\"/><path transform=\"translate(86 8) scale(1)\" d=\"M0 5C-3-3-14-1-11 8Q-8 15 0 20Q8 15 11 8C14-1 3-3 0 5Z\" fill=\"#d11f4f\"/></svg>"},{"q":"Emma and coffee","a":"She likes coffee.","o":["She like coffee.","She hates coffee.","She likes coffee."],"why":"Bir kalp ve she: likes.","pic":"<svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"Soru resmi\"><path d=\"M0 0h100v100H0z\" fill=\"#d9ecf3\"/><g transform=\"translate(-6 30) scale(0.7)\"><path d=\"M22 84Q12 22 50 20Q88 22 78 84Z\" fill=\"#35102b\"/><path d=\"M12 100Q14 76 50 74Q86 76 88 100Z\" fill=\"#08665f\"/><path d=\"M42 62h16v14q-8 7-16 0z\" fill=\"#e0a17a\"/><ellipse cx=\"50\" cy=\"49\" rx=\"21\" ry=\"24\" fill=\"#e0a17a\"/><path d=\"M29 50Q28 26 52 26Q72 28 71 50Q60 46 50 36Q42 46 29 50Z\" fill=\"#35102b\"/><circle cx=\"42\" cy=\"50\" r=\"2.6\" fill=\"#35102b\"/><circle cx=\"58\" cy=\"50\" r=\"2.6\" fill=\"#35102b\"/><path d=\"M42 60q8 7 16 0\" fill=\"none\" stroke=\"#35102b\" stroke-width=\"2.6\" stroke-linecap=\"round\"/></g><g transform=\"translate(50 42) scale(0.46)\"><path d=\"M18 38h54v34q0 18-20 18H38q-20 0-20-18z\" fill=\"#fff\" stroke=\"#c9b3a4\" stroke-width=\"3\"/><path d=\"M72 46q18-2 16 12t-18 14\" fill=\"none\" stroke=\"#c9b3a4\" stroke-width=\"6\"/><ellipse cx=\"45\" cy=\"39\" rx=\"26\" ry=\"6\" fill=\"#6b3a1c\"/><path d=\"M36 26q-6-8 0-16M52 26q-6-8 0-16\" fill=\"none\" stroke=\"#a08a7c\" stroke-width=\"4\" stroke-linecap=\"round\"/></g><path transform=\"translate(76 8) scale(1)\" d=\"M0 5C-3-3-14-1-11 8Q-8 15 0 20Q8 15 11 8C14-1 3-3 0 5Z\" fill=\"#d11f4f\"/></svg>"},{"q":"Ryan and fish","a":"He hates fish.","o":["He loves fish.","He hates fish.","He doesn't hates fish."],"why":"Çarpı işareti: hates.","pic":"<svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"Soru resmi\"><path d=\"M0 0h100v100H0z\" fill=\"#d9ecf3\"/><g transform=\"translate(-6 30) scale(0.7)\"><path d=\"M12 100Q14 76 50 74Q86 76 88 100Z\" fill=\"#1d8f94\"/><path d=\"M42 62h16v14q-8 7-16 0z\" fill=\"#8d5a3a\"/><ellipse cx=\"50\" cy=\"49\" rx=\"21\" ry=\"24\" fill=\"#8d5a3a\"/><path d=\"M28 46Q24 20 50 20Q76 20 72 46Q68 34 58 33Q42 36 36 33Q30 38 28 46Z\" fill=\"#1d1216\"/><circle cx=\"42\" cy=\"50\" r=\"2.6\" fill=\"#35102b\"/><circle cx=\"58\" cy=\"50\" r=\"2.6\" fill=\"#35102b\"/><path d=\"M42 60q8 7 16 0\" fill=\"none\" stroke=\"#35102b\" stroke-width=\"2.6\" stroke-linecap=\"round\"/></g><g transform=\"translate(50 42) scale(0.46)\"><path d=\"M10 56Q36 26 68 50L90 34v44L68 62Q36 86 10 56z\" fill=\"#e8762c\"/><circle cx=\"28\" cy=\"52\" r=\"4\" fill=\"#2c1a05\"/><path d=\"M42 42q8 14 0 28\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\"/></g><path d=\"M67 8l18 18M85 8l-18 18\" stroke=\"#3a1a10\" stroke-width=\"6\" stroke-linecap=\"round\"/></svg>"},{"q":"Lucy and books","a":"She loves reading.","o":["She loves reading.","She loves read.","She love reading."],"why":"Love sonrası fiil + -ing.","pic":"<svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"Soru resmi\"><path d=\"M0 0h100v100H0z\" fill=\"#d9ecf3\"/><g transform=\"translate(-6 30) scale(0.7)\"><path d=\"M22 84Q12 22 50 20Q88 22 78 84Z\" fill=\"#a33a22\"/><path d=\"M12 100Q14 76 50 74Q86 76 88 100Z\" fill=\"#2f5aa8\"/><path d=\"M42 62h16v14q-8 7-16 0z\" fill=\"#f3cba6\"/><ellipse cx=\"50\" cy=\"49\" rx=\"21\" ry=\"24\" fill=\"#f3cba6\"/><path d=\"M29 50Q28 26 52 26Q72 28 71 50Q60 46 50 36Q42 46 29 50Z\" fill=\"#a33a22\"/><circle cx=\"42\" cy=\"50\" r=\"2.6\" fill=\"#35102b\"/><circle cx=\"58\" cy=\"50\" r=\"2.6\" fill=\"#35102b\"/><path d=\"M42 60q8 7 16 0\" fill=\"none\" stroke=\"#35102b\" stroke-width=\"2.6\" stroke-linecap=\"round\"/></g><g transform=\"translate(50 42) scale(0.46)\"><path d=\"M16 24q18-8 34 2v62q-16-9-34-2z\" fill=\"#2f5aa8\"/><path d=\"M84 24q-18-8-34 2v62q16-9 34-2z\" fill=\"#4a7ad0\"/><path d=\"M24 34q10-4 20 1M24 46q10-4 20 1M76 34q-10-4-20 1M76 46q-10-4-20 1\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\"/></g><path transform=\"translate(64 8) scale(1)\" d=\"M0 5C-3-3-14-1-11 8Q-8 15 0 20Q8 15 11 8C14-1 3-3 0 5Z\" fill=\"#d11f4f\"/><path transform=\"translate(86 8) scale(1)\" d=\"M0 5C-3-3-14-1-11 8Q-8 15 0 20Q8 15 11 8C14-1 3-3 0 5Z\" fill=\"#d11f4f\"/></svg>"},{"q":"Harry and the guitar","a":"He likes playing the guitar.","o":["He likes play the guitar.","He likes playing the guitar.","He hates playing the guitar."],"why":"Bir kalp: likes playing.","pic":"<svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"Soru resmi\"><path d=\"M0 0h100v100H0z\" fill=\"#d9ecf3\"/><g transform=\"translate(-6 30) scale(0.7)\"><path d=\"M12 100Q14 76 50 74Q86 76 88 100Z\" fill=\"#08665f\"/><path d=\"M42 62h16v14q-8 7-16 0z\" fill=\"#f3cba6\"/><ellipse cx=\"50\" cy=\"49\" rx=\"21\" ry=\"24\" fill=\"#f3cba6\"/><path d=\"M28 46Q24 20 50 20Q76 20 72 46Q68 34 58 33Q42 36 36 33Q30 38 28 46Z\" fill=\"#b5522a\"/><circle cx=\"42\" cy=\"50\" r=\"2.6\" fill=\"#35102b\"/><circle cx=\"58\" cy=\"50\" r=\"2.6\" fill=\"#35102b\"/><path d=\"M42 60q8 7 16 0\" fill=\"none\" stroke=\"#35102b\" stroke-width=\"2.6\" stroke-linecap=\"round\"/></g><g transform=\"translate(50 42) scale(0.46)\"><path d=\"M64 10l12 10-30 38-9-7z\" fill=\"#5b3420\"/><path d=\"M48 46q12 4 8 16q-2 6 0 12q-4 18-22 16T14 70q-2-14 10-16q8-2 10-8q6-6 14 0z\" fill=\"#d6822a\"/><circle cx=\"36\" cy=\"66\" r=\"7\" fill=\"#5b3420\"/></g><path transform=\"translate(76 8) scale(1)\" d=\"M0 5C-3-3-14-1-11 8Q-8 15 0 20Q8 15 11 8C14-1 3-3 0 5Z\" fill=\"#d11f4f\"/></svg>"},{"q":"Alice and TV","a":"She hates watching TV.","o":["She likes watching TV.","She hates watch TV.","She hates watching TV."],"why":"Çarpı işareti: hates watching.","pic":"<svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"Soru resmi\"><path d=\"M0 0h100v100H0z\" fill=\"#d9ecf3\"/><g transform=\"translate(-6 30) scale(0.7)\"><path d=\"M22 84Q12 22 50 20Q88 22 78 84Z\" fill=\"#c98a2b\"/><path d=\"M12 100Q14 76 50 74Q86 76 88 100Z\" fill=\"#5a63b0\"/><path d=\"M42 62h16v14q-8 7-16 0z\" fill=\"#f3cba6\"/><ellipse cx=\"50\" cy=\"49\" rx=\"21\" ry=\"24\" fill=\"#f3cba6\"/><path d=\"M29 50Q28 26 52 26Q72 28 71 50Q60 46 50 36Q42 46 29 50Z\" fill=\"#c98a2b\"/><circle cx=\"42\" cy=\"50\" r=\"2.6\" fill=\"#35102b\"/><circle cx=\"58\" cy=\"50\" r=\"2.6\" fill=\"#35102b\"/><path d=\"M42 60q8 7 16 0\" fill=\"none\" stroke=\"#35102b\" stroke-width=\"2.6\" stroke-linecap=\"round\"/></g><g transform=\"translate(50 42) scale(0.46)\"><rect x=\"8\" y=\"18\" width=\"84\" height=\"56\" rx=\"6\" fill=\"#2c2433\"/><path d=\"M14 24h72v44H14z\" fill=\"#5b8bd6\"/><path d=\"M42 74h16v10H42zM30 84h40v6H30z\" fill=\"#2c2433\"/></g><path d=\"M67 8l18 18M85 8l-18 18\" stroke=\"#3a1a10\" stroke-width=\"6\" stroke-linecap=\"round\"/></svg>"}]},{"id":"a-kutular","type":"sort","name":"-ing kutuları","hint":"Renkli fiil -ing alırken ne olur?","help":"Son harfe bakın: e mi, kısa hece mi?","boxes":["yalnızca -ing","e düşer","harf çiftlenir"],"items":[{"q":"[read]","a":"yalnızca -ing","why":"read, reading"},{"q":"[dance]","a":"e düşer","why":"dance, dancing"},{"q":"[swim]","a":"harf çiftlenir","why":"swim, swimming"},{"q":"[study]","a":"yalnızca -ing","why":"study, studying. Y düşmez."},{"q":"[write]","a":"e düşer","why":"write, writing"},{"q":"[run]","a":"harf çiftlenir","why":"run, running"},{"q":"[make]","a":"e düşer","why":"make, making"},{"q":"[play]","a":"yalnızca -ing","why":"play, playing"},{"q":"[sit]","a":"harf çiftlenir","why":"sit, sitting"}]},{"id":"ozet-b","type":"summary","name":"Konu özeti: Some, any, much, many","hint":"Etkinliklere geçmeden önce kuralları gözden geçirin.","head":["Kelime","Hangi isimle?","Nerede?","Örnek"],"rows":[["a / an","tekil","her cümlede","an egg"],["some","çoğul, sayılamayan","olumlu, teklif","some milk"],["any","çoğul, sayılamayan","olumsuz, soru","any apples?"],["many","çoğul","olumsuz, soru","How many eggs?"],["much","sayılamayan","olumsuz, soru","How much milk?"],["a lot of","çoğul, sayılamayan","olumlu","a lot of water"]],"tips":[["Sayılamayan isimler","water, milk, bread, cheese, rice, sugar, money, time, advice, furniture. -s almaz, a / an almaz, is ile kullanılır."],["Teklif ve ricada some","Would you like some tea? Can I have some water, please?"],["Kaplarla sayılır","a glass of water, a cup of tea, a bottle of milk, a slice of cheese, a loaf of bread, a bar of chocolate, a kilo of rice."],["Çoğul eki kaba gelir","two bottles of milk denir, “two milks” denmez."]]},{"id":"b-kutular","type":"sort","name":"Sayılır mı, sayılmaz mı?","hint":"Renkli ismi doğru kutuya koyun.","help":"Önüne one, two gelebilir mi?","boxes":["Sayılabilen","Sayılamayan"],"items":[{"q":"[apple]","a":"Sayılabilen","why":"one apple, two apples"},{"q":"[milk]","a":"Sayılamayan","why":"some milk"},{"q":"[bread]","a":"Sayılamayan","why":"a loaf of bread"},{"q":"[egg]","a":"Sayılabilen","why":"one egg, two eggs"},{"q":"[water]","a":"Sayılamayan","why":"a glass of water"},{"q":"[tomato]","a":"Sayılabilen","why":"one tomato, two tomatoes"},{"q":"[cheese]","a":"Sayılamayan","why":"a slice of cheese"},{"q":"[money]","a":"Sayılamayan","why":"How much money?"},{"q":"[bottle]","a":"Sayılabilen","why":"one bottle, two bottles"},{"q":"[advice]","a":"Sayılamayan","why":"some advice"}]},{"id":"b-someany","type":"choice","name":"Some mı, any mi?","hint":"Boşluğa uygun kelimeyi seçin.","items":[{"q":"There is ___ orange juice in the fridge.","a":"some","o":["some","any"],"why":"Olumlu cümle: some."},{"q":"Are there ___ tomatoes on the table?","a":"any","o":["some","any"],"why":"Soru: any."},{"q":"I don't have ___ money.","a":"any","o":["some","any"],"why":"Olumsuz: any."},{"q":"Would you like ___ tea?","a":"some","o":["some","any"],"why":"Teklif: some."},{"q":"She buys ___ apples every week.","a":"some","o":["some","any"],"why":"Olumlu cümle: some."},{"q":"Can I have ___ water, please?","a":"some","o":["some","any"],"why":"Rica: some."}]},{"id":"cumle","type":"order","name":"Cümle kur","hint":"Kelimelere doğru sırayla dokunun. Geri almak için cümledeki kelimeye dokunun.","items":[{"w":["photos","taking","loves","she"],"a":["she loves taking photos"],"s":"She loves taking photos."},{"w":["shopping","like","you","do"],"a":["do you like shopping"],"s":"Do you like shopping?"},{"w":["do","you","what","like","doing"],"a":["what do you like doing"],"s":"What do you like doing?"},{"w":["is","some","water","there","in the glass"],"a":["there is some water in the glass"],"s":"There is some water in the glass."},{"w":["do","you","have","books","how many"],"a":["how many books do you have"],"s":"How many books do you have?"},{"w":["any","eggs","there","aren't","in the fridge"],"a":["there aren't any eggs in the fridge"],"s":"There aren't any eggs in the fridge."}]},{"id":"hata","type":"hunt","name":"Hata avı","hint":"Her cümlede bir hata var. Önce hatalı yere dokunun, sonra doğrusunu seçin.","items":[{"w":["He","enjoy","listening","to music."],"x":1,"a":"enjoys","o":["enjoys","enjoying","is enjoy"],"why":"He ile enjoys."},{"w":["She","doesn't","likes","cooking."],"x":2,"a":"like","o":["liking","like","to like"],"why":"Doesn't varsa fiil yalın kalır."},{"w":["I","love","danceing","at parties."],"x":2,"a":"dancing","o":["danceing","dance","dancing"],"why":"Dance, dancing: e düşer."},{"w":["There are","two","breads","on the table."],"x":2,"a":"loaves of bread","o":["loaves of bread","loaf of breads","bread"],"why":"Bread sayılamaz: two loaves of bread."},{"w":["How","many","money","do you have?"],"x":1,"a":"much","o":["any","much","a lot"],"why":"Money sayılamaz: how much."},{"w":["I don't want","some","sugar","in my tea."],"x":1,"a":"any","o":["many","a","any"],"why":"Olumsuz cümlede any."}]},{"id":"hiz","type":"speed","name":"Hız turu","hint":"60 saniyede kaç cümleyi doğru değerlendirebilirsiniz? Cümle doğruysa Doğru, hatalıysa Yanlış deyin.","seconds":60,"items":[["I love reading.",1],["I love read.",0,"I love reading."],["She likes swimming.",1],["She like swimming.",0,"She likes swimming."],["He doesn't like tea.",1],["He doesn't likes tea.",0,"He doesn't like tea."],["Do they enjoy cooking?",1],["Are they enjoy cooking?",0,"Do they enjoy cooking?"],["some milk",1],["a milk",0,"some milk"],["How many eggs?",1],["How much eggs?",0,"How many eggs?"],["two bottles of water",1],["two waters bottle",0,"two bottles of water"],["There is some rice.",1],["There are some rice.",0,"There is some rice."]]},{"id":"diyalog","type":"chat","name":"Diyaloğu tamamla","hint":"Olivia ve Jack boş zamanlarını konuşuyor. Soru işaretli boşluğa uyan kelimeyi seçin, sonunda diyaloğu dinleyin.","bank":["doing","love","reading","don't","swimming"],"lines":[["Olivia","What do you like {doing} in your free time, Jack?","curious"],["Jack","I {love} playing basketball and listening to music. And you?","enthusiastic"],["Olivia","I enjoy {reading} and cooking. I {don't} like watching sports.","relaxed"],["Jack","Really? Do you like {swimming}?","surprised"],["Olivia","Yes, I do! I love it!","happy"]]},{"id":"dinleme","type":"listen","name":"Kafede sipariş","hint":"Mr. Wilson kafede sipariş veriyor. Önce dinleyin, sonra soruları yanıtlayın. Metin en sonda açılır.","lines":[["Lucy","Hello! What would you like?","friendly waitress"],["Mr. Wilson","Can I have a cup of tea and a slice of cake, please?","polite"],["Lucy","Of course. Would you like some sugar?","friendly"],["Mr. Wilson","No, thank you. How much is it?","polite"],["Lucy","It's six pounds.","clear, friendly"],["Mr. Wilson","Here you are. And a glass of water, please.","polite, warm"]],"items":[{"q":"What does he want to eat?","a":"A slice of cake","o":["A loaf of bread","A slice of cake","A bar of chocolate"],"why":"“A slice of cake.”"},{"q":"What does he drink?","a":"Tea and water","o":["Coffee and water","Tea and milk","Tea and water"],"why":"“A cup of tea”, “a glass of water.”"},{"q":"Does he want any sugar?","a":"No, he doesn't.","o":["Yes, he does.","No, he doesn't.","No, he isn't."],"why":"“No, thank you.”"},{"q":"How much is it?","a":"£6","o":["£6","£16","£7"],"why":"“It's six pounds.”"}]},{"id":"dikte","type":"dictation","name":"Dinle ve yaz","hint":"Cümleyi dinleyin ve duyduğunuzu yazın. Büyük harf, noktalama ve kısaltma puanı etkilemez.","items":["I love listening to music.","She likes swimming.","He hates waking up early.","There is some milk.","How many eggs do we need?","I don't have any money."]},{"id":"canlandir","type":"roleplay","name":"Dinle ve canlandır","hint":"Alice ve Daniel kek yapıyor. Diyaloğu dinleyin, sonra bir rol seçip o kişinin sözlerini siz yüksek sesle söyleyin.","items":[{"t":"Kek zamanı","lines":[["Alice","How many eggs do we need for the cake?","cheerful"],["Daniel","Three. And how much sugar?","focused"],["Alice","Two cups. Is there any butter?","cheerful"],["Daniel","Yes, there is some butter in the fridge.","helpful"],["Alice","Great! We don't need any salt.","happy"],["Daniel","Oh no! There is a lot of salt in it!","worried, funny"]]}]},{"id":"okuma","type":"reading","name":"Pazar kahvaltısı","hint":"Metni okuyun, sonra soruları yanıtlayın.","text":"Every Sunday morning, Sally makes a big breakfast for her family. On the table, there is always a loaf of fresh bread, some white cheese and a lot of olives. She usually boils four eggs and cuts two tomatoes. Sally doesn't drink much coffee. She drinks three cups of tea! There isn't any honey today, so her brother goes to the shop. He buys a jar of honey and a bottle of milk.","items":[{"q":"Sally makes a big breakfast on Saturdays.","a":"False","o":["True","False"],"keep":true,"why":"“Every Sunday morning.”"},{"q":"There are four eggs.","a":"True","o":["True","False"],"keep":true,"why":"“She usually boils four eggs.”"},{"q":"Sally drinks a lot of coffee.","a":"False","o":["True","False"],"keep":true,"why":"“Sally doesn't drink much coffee.”"},{"q":"Her brother buys a bottle of milk.","a":"True","o":["True","False"],"keep":true,"why":"“A jar of honey and a bottle of milk.”"},{"q":"How many tomatoes does Sally cut?","a":"Two","o":["Two","Three","Four"],"why":"“She cuts two tomatoes.”"},{"q":"Is there any honey at home today?","a":"No, there isn't.","o":["Yes, there is.","No, there aren't.","No, there isn't."],"why":"“There isn't any honey today.”"}]},{"id":"mesaj","type":"message","name":"Grace ile mesajlaş","hint":"Arkadaşınız Grace size yazıyor. En uygun cevabı seçerek konuşmayı sürdürün.","who":"Grace","items":[{"q":"Hi, @! I'm bored. What do you like doing on Sundays?","a":"I like watching films.","o":["I like watch films.","I like watching films.","I likes watching films."],"why":"Like + fiil + -ing."},{"q":"Me too! Do you like funny films?","a":"Yes, I do. I love them!","o":["Yes, I do. I love them!","Yes, I like. I love them!","Yes, I am. I love them!"],"why":"Do sorusuna: Yes, I do."},{"q":"Great! Does your friend Kate like films?","a":"No, she doesn't. She enjoys painting.","o":["No, she don't. She enjoys painting.","No, she doesn't. She enjoy painting.","No, she doesn't. She enjoys painting."],"why":"She: doesn't, enjoys."},{"q":"OK. The cinema is far. Is it OK to take the bus?","a":"Yes, I don't mind taking the bus.","o":["Yes, I don't mind taking the bus.","Yes, I don't mind take the bus.","Yes, I not mind taking the bus."],"why":"Don't mind + -ing."},{"q":"Good! And after the film, pizza?","a":"Yes! I love eating pizza.","o":["Yes! I love eat pizza.","Yes! I love eating pizza.","Yes! I hate eating pizza."],"why":"Love + -ing. Yes dediğiniz için olumlu fiil gerekir."},{"q":"Perfect! See you at five!","a":"See you! I hate being late!","o":["See you! I hate being late!","See you! I hate am late!","See you! I hate be late!"],"why":"Hate + being."}]},{"id":"yazma","type":"intro","name":"Boş zamanım ve pazar yemeği","hint":"Sevdiklerinizi ve mutfakta gerekenleri anlatın. Alanları doldurun, metniniz altta oluşsun. Sonra yüksek sesle okuyup kendi cümlelerinizi ekleyin.","fields":[["a","Ne yapmaya bayılırsınız?","watching films",["watching films","listening to music","taking photos","playing chess"]],["b","Neden hoşlanırsınız?","reading",["reading","swimming","running","dancing"]],["c","Neden nefret edersiniz?","waking up early",["waking up early","cleaning my room","being late"]],["d","Ne pişirirsiniz?","pizza",["pizza","pasta","a big omelette"]],["u","Gerekli malzeme","cheese",["cheese","butter","salt","bread"]],["n","Kaç tane?","three",["two","three","four"]],["m","Neyden?","tomatoes",["tomatoes","eggs","onions"]],["x","Ne gerekmez?","sugar",["sugar","rice","milk"]],["y","Ne içersiniz?","tea",["tea","coffee","water"]]],"compose":v => `In my free time, I love ${v("a")}. I also enjoy ${v("b")}, but I hate ${v("c")}.\n\nOn Sundays, I like cooking for my friends. We usually make ${v("d")}. We need some ${v("u")} and ${v("n")} ${v("m")}, but we don't need any ${v("x")}. It doesn't cost much money!\n\nAfter dinner, we sit in the kitchen, drink a lot of ${v("y")} and talk for hours.`},{"id":"test","type":"choice","name":"Mini test","hint":"İki konunun değerlendirmesi. Her soruda tek doğru cevap var.","items":[{"q":"She ___ playing the piano in the evening.","a":"loves","o":["love","loves","loving","don't love"],"why":"She ile loves."},{"q":"My brother hates ___ his bedroom.","a":"cleaning","o":["clean","cleans","cleaning","to cleaning"],"why":"Hate + -ing."},{"q":"___ your parents enjoy travelling?","a":"Do","o":["Do","Does","Are","Is"],"why":"Your parents = they: do."},{"q":"I enjoy ___ in the sea every summer.","a":"swimming","o":["swiming","swimming","swims","swim"],"why":"Swim, swimming: m çiftlenir."},{"q":"“Does Emma like tea?” “No, she ___. She ___ it.”","a":"doesn't / hates","o":["don't / hates","doesn't / hate","doesn't / hates","isn't / hates"],"why":"She: doesn't, hates."},{"q":"There isn't ___ milk in the bottle.","a":"any","o":["many","a","any","some"],"why":"Olumsuz ve sayılamayan: any."},{"q":"How ___ bananas do you eat every week?","a":"many","o":["much","many","any","a lot"],"why":"Çoğul isim: many."},{"q":"She drinks ___ coffee every morning.","a":"a lot of","o":["many","a lot of","any","a"],"why":"Olumlu ve sayılamayan: a lot of."},{"q":"Can I have a ___ of coffee, please?","a":"cup","o":["loaf","slice","cup","bar"],"why":"Kahve: a cup of."},{"q":"___ money do you need?","a":"How much","o":["How many","How much","How old","How often"],"why":"Money sayılamaz: how much."}]}]};
+
+{
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const KEY = "ydl100-" + WEEK.no;
+let st = { name: "", score: {}, seen: {}, form: {}, text: "" };
+try { st = { ...st, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
+const mix = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const scored = WEEK.parts.filter(p => ["match", "choice", "order", "chat", "hunt", "dictation", "reading", "sort", "form", "listen", "message", "transform"].includes(p.type));
+const LABEL = { summary: "Kısa kurallar", cards: "Dinle ve öğren", memory: "Oyun", match: "Eşleştir", sort: "Sınıflandır", choice: "Seç", order: "Sırala", hunt: "Bul ve düzelt", speed: "Zamana karşı", chat: "Tamamla ve dinle", form: "Dinle ve doldur", listen: "Dinle ve yanıtla", dictation: "Dinle ve yaz", transform: "Dönüştür ve yaz", roleplay: "Dinle ve konuş", reading: "Oku ve yanıtla", message: "Mesajlaş", intro: "Yaz" };
+const ICON = { // 48x48 çizimler
+  summary: '<path d="M8 10h14q2 0 2 3v27q0-3-3-3H8zM40 10H26q-2 0-2 3v27q0-3 3-3h13z"/>', cards: '<rect x="8" y="14" width="22" height="28" rx="4"/><path d="M18 8h18a4 4 0 0 1 4 4v22" fill="none"/>', memory: '<rect x="6" y="6" width="16" height="16" rx="4"/><rect x="26" y="26" width="16" height="16" rx="4"/><rect x="26" y="6" width="16" height="16" rx="4" fill="none"/><rect x="6" y="26" width="16" height="16" rx="4" fill="none"/>',
+  match: '<circle cx="11" cy="14" r="6"/><circle cx="37" cy="34" r="6"/><path d="M17 16l15 15" fill="none"/>', sort: '<path d="M6 24h36l-4 18H10z"/><path d="M24 6v12M18 13l6 6 6-6" fill="none"/>', choice: '<circle cx="24" cy="24" r="17" fill="none"/><path d="M16 24l6 7 11-13" fill="none"/>', order: '<rect x="5" y="8" width="16" height="13" rx="3"/><rect x="25" y="8" width="18" height="13" rx="3" fill="none"/><rect x="5" y="27" width="38" height="13" rx="3"/>',
+  hunt: '<circle cx="20" cy="20" r="13" fill="none"/><path d="M30 30l12 12" fill="none"/><path d="M15 15l10 10M25 15L15 25" fill="none"/>', speed: '<circle cx="24" cy="27" r="16"/><path d="M19 5h10" fill="none"/><path d="M24 27l7-8" class="w" fill="none"/>', chat: '<path d="M5 9h28v19H17l-8 7v-7H5z"/><path d="M38 17h5v19h-4v6l-7-6H20" fill="none"/>', form: '<rect x="9" y="6" width="30" height="37" rx="4"/><path d="M16 17h16M16 25h16M16 33h9" class="w" fill="none"/>',
+  listen: '<path d="M8 30V24a16 16 0 0 1 32 0v6" fill="none"/><rect x="5" y="27" width="10" height="15" rx="4"/><rect x="33" y="27" width="10" height="15" rx="4"/>', transform: '<path d="M8 17h28M29 9l8 8-8 8M40 32H12M19 24l-8 8 8 8" fill="none"/>', dictation: '<path d="M8 40l3-11L33 7l8 8-22 22z"/>', roleplay: '<rect x="17" y="4" width="14" height="24" rx="7"/><path d="M10 22a14 14 0 0 0 28 0M24 36v8" fill="none"/>', reading: '<rect x="8" y="6" width="32" height="37" rx="3"/><path d="M15 16h18M15 23h18M15 30h11" class="w" fill="none"/>', message: '<rect x="12" y="4" width="24" height="41" rx="5"/><path d="M18 15h12M18 22h8" class="w" fill="none"/>', intro: '<circle cx="24" cy="15" r="9"/><path d="M7 43q2-16 17-16t17 16z"/>' };
+const icon = t => `<svg viewBox="0 0 48 48" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><style>.w{stroke:var(--bg)}</style>${ICON[t]}</svg>`;
+const face = n => `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0 0h100v100H0z" fill="#d3eaee"/>${figure(n, WEEK.people)}</svg>`;
+const maxOf = p => p.bank ? p.bank.length : p.items.length;
+
+/* Seslendirme: cihazın kendi İngilizce sesini kullanır. */
+const synth = window.speechSynthesis;
+const speak = (text, rate = .9, done) => {
+  if (!synth) return false;
+  synth.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US"; u.rate = rate;
+  const v = synth.getVoices().find(v => /^en/i.test(v.lang));
+  if (v) u.voice = v;
+  if (done) u.onend = done;
+  synth.speak(u);
+  return true;
+};
+
+/* Hazır ses dosyası varsa onu çalar, yoksa ya da açılmazsa cihazın sesine geçer. */
+const CLIPS = new Set(["canlandir-0-0","canlandir-0-1","canlandir-0-2","canlandir-0-3","canlandir-0-4","canlandir-0-5","diyalog-0","diyalog-1","diyalog-2","diyalog-3","diyalog-4","dinleme-0","dinleme-1","dinleme-2","dinleme-3","dinleme-4","dinleme-5","dikte-0","dikte-1","dikte-2","dikte-3","dikte-4","dikte-5"]), player = new Audio();
+let turn = 0;
+const stop = () => { turn++; player.pause(); synth?.cancel(); };
+const say = (key, text, rate = .9, done) => {
+  stop();
+  if (!CLIPS.has(key)) return speak(text, rate, done);
+  const me = turn; let fell = false;
+  const fall = () => { if (me !== turn || fell) return; fell = true; speak(text, rate, done); };
+  player.src = `ses/${String(WEEK.no).padStart(2, "0")}/${key}.mp3`;
+  player.playbackRate = rate < .7 ? .75 : 1;
+  player.onended = () => { if (me === turn) done?.(); };
+  player.onerror = fall;
+  player.play().catch(fall);
+  return true;
+};
+
+/* Bir diyaloğun satırlarını sırayla çalar. on(k) çalan satırı bildirir, bitince -1 verir. */
+let seq = 0;
+const playLines = (key, L, on, rate = .9, from = 0, mute = "") => {
+  const me = ++seq;
+  const go = k => {
+    if (me !== seq) return;
+    if (k >= L.length) { on(-1); return; }
+    on(k);
+    const t = L[k][1].replace(/[{}]/g, ""), next = () => setTimeout(() => go(k + 1), 350);
+    if (L[k][0] === mute) { stop(); setTimeout(next, 1500 + t.length * 75); } else say(`${key}-${k}`, t, rate, next);
+  };
+  go(from);
+};
+const hush = () => { seq++; stop(); };
+/* Dinleme kutusu: konuşanlar, ilerleme, normal ve yavaş çalma */
+const listenBox = (p, el) => {
+  const who = [...new Set(p.lines.map(l => l[0]))];
+  el.innerHTML = `<div class="cast">${who.map(w => `<figure data-w="${esc(w)}">${face(w)}${esc(w)}</figure>`).join("")}</div><div class="meter"><i></i></div><div class="row"><button class="go a">Dinle</button><button class="b">Yavaş dinle</button><button class="c">Durdur</button></div>`;
+  const on = k => { el.querySelectorAll("figure").forEach(f => f.classList.toggle("now", k >= 0 && f.dataset.w === p.lines[k][0])); $(".meter i", el).style.width = (k < 0 ? 100 : k / p.lines.length * 100) + "%"; };
+  $(".a", el).onclick = () => playLines(p.id, p.lines, on); $(".b", el).onclick = () => playLines(p.id, p.lines, on, .6);
+  $(".c", el).onclick = () => { hush(); on(0); el.querySelectorAll("figure").forEach(f => f.classList.remove("now")); };
+};
+const script = p => `<details><summary><b>Konuşmanın metnini göster</b></summary><div class="play" style="margin-top:14px">${p.lines.map((l, k) => bubble(p, l, k)).join("")}</div></details>`;
+const bubble = (p, l, k, html) => { const who = [...new Set(p.lines.map(x => x[0]))]; return `<div class="say${who.indexOf(l[0]) % 2 ? " r" : ""}" data-l="${k}">${face(l[0])}<span>${esc(l[0])}</span><p lang="en">${html ?? esc(l[1].replace(/[{}]/g, ""))}</p></div>`; };
+
+const results = () => {
+  let got = 0, max = 0, n = 0;
+  $("#bars").innerHTML = scored.map(p => {
+    const s = st.score[p.id], m = maxOf(p); max += m;
+    if (s != null) { got += s; n++; }
+    return `<div><span>${esc(p.name)}</span><i style="--p:${s ? s / m * 100 : 0}%"></i><span>${s == null ? "–" : s + " / " + m}</span></div>`;
+  }).join("");
+  $("#total").textContent = `${got} / ${max}`;
+  $("#totaltxt").textContent = n === scored.length ? "Bütün puanlı etkinlikleri tamamladınız. Düşük kalanları tekrar çözebilirsiniz." : `${scored.length} puanlı etkinlikten ${n} tanesini bitirdiniz. İlk denemede doğru yaptığınız her soru 1 puandır.`;
+  const seen = WEEK.parts.filter(p => st.score[p.id] != null || st.seen[p.id]);
+  document.querySelectorAll(".tile").forEach(a => { const id = a.hash.slice(1), p = WEEK.parts.find(p => p.id === id); a.classList.toggle("ok", seen.includes(p)); $("span", a).textContent = st.score[id] != null ? `${st.score[id]} / ${maxOf(p)} doğru` : LABEL[p.type]; });
+  $("#meter i").style.width = seen.length / WEEK.parts.length * 100 + "%"; $("#mt").textContent = `${seen.length} / ${WEEK.parts.length}`; $("#meter").setAttribute("aria-label", `${seen.length} etkinlik tamamlandı`);
+  return { got, max, n };
+};
+const finish = (p, box, score, again) => {
+  hush(); st.score[p.id] = Math.max(score, st.score[p.id] ?? 0); save(); results();
+  const m = maxOf(p);
+  box.innerHTML = `<p class="q" tabindex="-1">${score} / ${m} doğru</p><p>${score === m ? "Harika, hepsini ilk denemede bildiniz." : score >= m * .7 ? "Çok iyi. Kaçırdıklarınız için bir kez daha deneyebilirsiniz." : "Konu özetine kısaca bakıp yeniden deneyin."}</p><div class="row"><button class="go">Tekrar çöz</button></div>`;
+  $("button", box).onclick = again; $(".q", box).focus({ preventScroll: true });
+};
+const markSeen = p => { st.seen[p.id] = 1; save(); results(); };
+const fbk = (box, ok, html) => { const f = $(".fb", box); f.className = "fb" + (ok ? "" : " no"); f.innerHTML = `<b>${ok ? "Doğru." : "Yanlış."}</b> ${html}`; };
+const nextBtn = (box, last, fn) => { const b = document.createElement("button"); b.className = "go"; b.textContent = last ? "Sonucu gör" : "Sıradaki"; b.onclick = fn; $(".nx", box).append(b); b.focus({ preventScroll: true }); };
+const frame = (i, n, q, mid) => `<p class="count">Soru ${i + 1} / ${n}</p><p class="q" lang="en" tabindex="-1">${q}</p>${mid}<p class="fb" aria-live="polite"></p><div class="row nx"></div>`;
+const fmt = q => esc(q).replace(/\[(.+?)\]/g, "<mark>$1</mark>").replace(/___/g, '<span class="gap">&nbsp;</span>');
+
+/* Yazılan cevapları karşılaştırmak için: büyük harf, noktalama ve kısaltma farkını yok sayar. */
+const plain = s => s.replace(/[İI]/g, "i").toLowerCase().replace(/ı/g, "i").replace(/[’‘´`]/g, "'")
+  .replace(/\bcan't\b|\bcannot\b/g, "can not").replace(/\bwon't\b/g, "will not").replace(/'ll\b/g, " will").replace(/'d\b/g, " would").replace(/\b(he|she|it)'s (?=(just|already|never|been|gone|lived|worked|finished|known|lost|visited)\b)/g, "$1 has ").replace(/\b(that|there)'s\b/g, "$1 is").replace(/n't\b/g, " not").replace(/'ve\b/g, " have").replace(/'s got\b/g, " has got").replace(/\bi'm\b/g, "i am").replace(/'re\b/g, " are").replace(/\b(he|she|it|what|where|who|how)'s\b/g, "$1 is").replace(/\b19\b/g, "nineteen")
+  .replace(/[^a-z0-9' ]/g, " ").replace(/\s+/g, " ").trim();
+
+const kinds = {
+  summary(p, box) {
+    box.innerHTML = `<div class="sum"><div><table><thead><tr>${p.head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${p.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div><div class="tips">${p.tips.map(t => `<div><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p></div>`).join("")}</div></div>`;
+  },
+  cards(p, box) {
+    let deck = mix(p.items), known = 0;
+    const draw = () => {
+      if (!deck.length) { markSeen(p); box.innerHTML = `<p class="q">${p.items.length} kelimenin hepsini tamamladınız.</p><div class="row"><button class="go">Yeniden karıştır</button></div>`; $("button", box).onclick = () => kinds.cards(p, box); return; }
+      const [en, tr] = deck[0]; let back = false;
+      box.innerHTML = `<p class="count">${known} / ${p.items.length} kelime tamam</p><button class="flip" aria-live="polite"></button><div class="row"><button class="s">Dinle</button><button class="n">Tekrar gelsin</button><button class="go k">Biliyorum</button></div>`;
+      const f = $(".flip", box), show = () => f.innerHTML = back ? `${esc(tr)}<small lang="en">${esc(en)}</small>` : `<span lang="en">${esc(en)}</span><small>Türkçesi için dokunun</small>`;
+      show(); f.onclick = () => { back = !back; show(); };
+      $(".s", box).onclick = () => say(`${p.id}-${p.items.indexOf(deck[0])}`, en);
+      $(".k", box).onclick = () => { deck.shift(); known++; draw(); };
+      $(".n", box).onclick = () => { deck.push(deck.shift()); draw(); };
+    };
+    draw();
+  },
+  match(p, box) {
+    let a = null, left = p.items.length, miss = new Set();
+    const col = (k, arr) => `<div>${arr.map(i => `<button lang="en" data-k="${k}" data-i="${i}" aria-pressed="false">${esc(p.items[i][k])}</button>`).join("")}</div>`;
+    const ix = p.items.map((_, i) => i);
+    box.innerHTML = `<div class="two">${col(0, ix)}${col(1, mix(ix))}</div><p class="fb" aria-live="polite"></p>`;
+    box.onclick = e => {
+      const b = e.target.closest("button[data-k]"); if (!b || b.disabled) return;
+      if (b.dataset.k === "0") { a?.classList.remove("sel"); a?.setAttribute("aria-pressed", "false"); a = b; b.classList.add("sel"); b.setAttribute("aria-pressed", "true"); return; }
+      if (!a) { $(".fb", box).textContent = "Önce soldan bir ifade seçin."; return; }
+      if (a.dataset.i === b.dataset.i) {
+        for (const x of [a, b]) { x.classList.remove("sel"); x.classList.add("good"); x.disabled = true; }
+        fbk(box, true, ""); a = null;
+        if (!--left) { box.onclick = null; finish(p, box, p.items.length - miss.size, () => kinds.match(p, box)); }
+      } else { miss.add(a.dataset.i); fbk(box, false, "Başka bir cevap deneyin."); }
+    };
+  },
+  choice(p, box, after, again) {
+    let i = 0, score = 0;
+    const draw = () => {
+      const it = p.items[i], o = it.keep ? it.o : mix(it.o);
+      box.innerHTML = frame(i, p.items.length, (it.pic ? `<span class="pic">${it.pic}</span>` : "") + fmt(it.q), `<div class="row op">${o.map(x => `<button lang="en">${esc(x)}</button>`).join("")}</div>`);
+      if (i) $(".q", box).focus({ preventScroll: true });
+      $(".op", box).onclick = e => {
+        const b = e.target.closest("button"); if (!b || b.disabled) return;
+        const ok = b.textContent === it.a; if (ok) score++; else b.classList.add("bad");
+        box.querySelectorAll(".op button").forEach(x => { x.disabled = true; if (x.textContent === it.a) x.classList.add("good"); });
+        const parts = it.a.split(" / "), gaps = box.querySelectorAll(".gap"); gaps.forEach((g, k) => g.textContent = parts[k] ?? it.a);
+        fbk(box, ok, esc(it.why));
+        nextBtn(box, i + 1 === p.items.length, () => ++i < p.items.length ? draw() : (finish(p, box, score, again || (() => kinds.choice(p, box))), after?.()));
+      };
+    };
+    draw();
+  },
+  order(p, box) {
+    let i = 0, score = 0;
+    const draw = () => {
+      const it = p.items[i]; let pick = [], tried = false; const w = it.w;
+      box.innerHTML = `<p class="count">${it.s.endsWith("?") ? "Soru cümlesi" : "Cümle"} ${i + 1} / ${p.items.length}</p><div class="row slot" lang="en" aria-label="Kurduğunuz cümle"></div><div class="row bank" lang="en"></div><p class="fb" aria-live="polite"></p><div class="row nx"><button class="go c">Kontrol et</button></div>`;
+      const show = () => { const b = k => `<button data-k="${k}">${esc(w[k])}</button>`; $(".slot", box).innerHTML = pick.map(b).join(""); $(".bank", box).innerHTML = w.map((_, k) => pick.includes(k) ? "" : b(k)).join(""); };
+      const end = ok => { $(".slot", box).innerHTML = `<span class="q">${esc(it.s)}</span>`; $(".bank", box).innerHTML = ""; $(".bank", box).onclick = null; $(".nx", box).innerHTML = ""; if (ok && !tried) score++; nextBtn(box, i + 1 === p.items.length, () => ++i < p.items.length ? draw() : finish(p, box, score, () => kinds.order(p, box))); };
+      show();
+      $(".bank", box).onclick = e => { const b = e.target.closest("button"); if (b) { pick.push(+b.dataset.k); show(); } };
+      $(".slot", box).onclick = e => { const b = e.target.closest("button"); if (b) { pick = pick.filter(k => k !== +b.dataset.k); show(); } };
+      $(".c", box).onclick = () => {
+        if (pick.length < w.length) { $(".fb", box).textContent = "Önce bütün kelimeleri yerleştirin."; return; }
+        if (it.a.includes(pick.map(k => w[k]).join(" "))) { fbk(box, true, ""); end(true); }
+        else if (!tried) { tried = true; fbk(box, false, "Sıra: özne, fiil, sonra diğerleri. Soruda soru kelimesi başa gelir. Bir kez daha deneyin."); }
+        else { fbk(box, false, "Doğru cümle yukarıda."); end(false); }
+      };
+    };
+    draw();
+  },
+  chat(p, box) {
+    const ans = p.lines.flatMap(l => [...l[1].matchAll(/\{(.+?)\}/g)].map(m => m[1])), used = new Set(), bank = mix(p.bank); let n = 0, score = 0, miss = false;
+    const draw = () => {
+      let g = 0;
+      box.innerHTML = p.lines.map((l, k) => bubble(p, l, k, esc(l[1]).replace(/\{(.+?)\}/g, (_, w) => { const c = g++; return `<span class="gap">${c < n ? w : c === n ? "?" : "&nbsp;"}</span>`; }))).join("") + `<div class="row op">${bank.filter(w => !used.has(w)).map(w => `<button lang="en">${esc(w)}</button>`).join("")}</div><p class="fb" aria-live="polite"></p><div class="row nx"></div>`;
+      if (n === ans.length) { fbk(box, true, "Diyalog tamamlandı."); const b = document.createElement("button"); b.textContent = "Diyaloğu dinle"; b.onclick = () => playLines(p.id, p.lines, k => box.querySelectorAll(".say").forEach((x, j) => x.classList.toggle("now", j === k))); $(".nx", box).append(b); nextBtn(box, true, () => finish(p, box, score, () => kinds.chat(p, box))); return; }
+      $(".op", box).onclick = e => {
+        const b = e.target.closest("button"); if (!b) return;
+        if (b.textContent === ans[n]) { used.add(ans[n]); if (!miss) score++; miss = false; n++; draw(); }
+        else { miss = true; b.classList.add("bad"); fbk(box, false, "Soru işaretli boşluğun önüne ve arkasına yeniden bakın."); }
+      };
+    };
+    draw();
+  },
+  roleplay(p, box) {
+    let d = 0, hide = "";
+    const draw = () => {
+      hush();
+      const it = p.items[d], who = [...new Set(it.lines.map(l => l[0]))];
+      box.innerHTML = `<div class="row"${p.items.length < 2 ? " hidden" : ""}>${p.items.map((x, k) => `<button data-d="${k}" aria-pressed="${k === d}" class="${k === d ? "sel" : ""}">${esc(x.t)}</button>`).join("")}</div><div class="row"><b>Rolünüz:</b>${who.map(w => `<button data-h="${esc(w)}" aria-pressed="${w === hide}" class="${w === hide ? "sel" : ""}">${esc(w)}</button>`).join("")}<button data-h="" class="${hide ? "" : "sel"}">Yalnızca dinle</button></div>${it.lines.map((l, k) => bubble(it, l, k)).join("")}<div class="row"><button class="go" data-all>Diyaloğu başlat</button><button data-slow>Yavaş</button><button data-stop>Durdur</button></div><p class="fb" aria-live="polite">${hide ? "Sıra size gelince konuşma durur. Gizli satırı görmek için üzerine dokunun." : "Tek bir satırı dinlemek için üzerine dokunun."}</p>`;
+      box.querySelectorAll(".say").forEach((x, k) => { x.setAttribute("role", "button"); x.tabIndex = 0; if (it.lines[k][0] === hide) x.classList.add("hide"); });
+    };
+    const on = k => { const L = box.querySelectorAll(".say"); L.forEach((x, j) => x.classList.toggle("now", j === k)); if (k < 0) markSeen(p); else L[k].scrollIntoView({ block: "nearest" }); };
+    box.onclick = e => {
+      const it = p.items[d], line = e.target.closest(".say"), b = e.target.closest("button"), key = `${p.id}-${d}`;
+      if (line) { const k = +line.dataset.l; if (line.classList.contains("hide")) line.classList.remove("hide"); else { hush(); say(`${key}-${k}`, it.lines[k][1]); } return; }
+      if (!b) return; const s = b.dataset;
+      if (s.d) { d = +s.d; hide = ""; draw(); } else if ("h" in s) { hide = s.h; draw(); }
+      else if ("all" in s) playLines(key, it.lines, on, .9, 0, hide); else if ("slow" in s) playLines(key, it.lines, on, .6, 0, hide);
+      else { hush(); box.querySelectorAll(".now").forEach(x => x.classList.remove("now")); }
+    };
+    box.onkeydown = e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches(".say")) { e.preventDefault(); e.target.click(); } };
+    draw();
+  },
+  hunt(p, box) {
+    let i = 0, score = 0;
+    const draw = () => {
+      const it = p.items[i]; let miss = false;
+      box.innerHTML = `<p class="count">Cümle ${i + 1} / ${p.items.length}</p><div class="row wd" lang="en">${it.w.map((w, k) => `<button data-k="${k}">${esc(w)}</button>`).join("")}</div><div class="row op" lang="en"></div><p class="fb" aria-live="polite"></p><div class="row nx"></div>`;
+      $(".wd", box).onclick = e => {
+        const b = e.target.closest("button"); if (!b || b.disabled) return;
+        if (+b.dataset.k !== it.x) { miss = true; fbk(box, false, "Bu bölüm doğru. Hata başka yerde."); return; }
+        box.querySelectorAll(".wd button").forEach(x => x.disabled = true); b.classList.add("bad");
+        $(".fb", box).className = "fb"; $(".fb", box).textContent = "Hatayı buldunuz. Doğrusu hangisi?";
+        $(".op", box).innerHTML = mix(it.o).map(o => `<button>${esc(o)}</button>`).join("");
+        $(".op", box).onclick = e => {
+          const c = e.target.closest("button"); if (!c || c.disabled) return; const ok = c.textContent === it.a;
+          if (!ok) c.classList.add("bad"); box.querySelectorAll(".op button").forEach(x => { x.disabled = true; if (x.textContent === it.a) x.classList.add("good"); });
+          b.className = "good"; b.textContent = it.a; if (ok && !miss) score++; fbk(box, ok, esc(it.why));
+          nextBtn(box, i + 1 === p.items.length, () => ++i < p.items.length ? draw() : finish(p, box, score, () => kinds.hunt(p, box)));
+        };
+      };
+    };
+    draw();
+  },
+  dictation(p, box) {
+    let i = 0, score = 0;
+    const norm = s => plain(s);
+    const draw = () => {
+      const s = p.items[i];
+      box.innerHTML = `<p class="count">Cümle ${i + 1} / ${p.items.length}</p><div class="row"><button class="go a">Dinle</button><button class="b">Yavaş dinle</button></div><form class="play"><label for="dict">Duyduğunuz cümle</label><input class="dict" id="dict" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="row"><button class="go">Kontrol et</button></div></form><p class="fb" aria-live="polite"></p><div class="row nx"></div>`;
+      const hear = r => { if (!say(`${p.id}-${i}`, s, r)) $(".fb", box).textContent = "Bu tarayıcı seslendirmeyi desteklemiyor. Sayfayı Chrome ya da Safari ile açın."; };
+      $(".a", box).onclick = () => hear(.9); $(".b", box).onclick = () => hear(.55);
+      $("form", box).onsubmit = e => {
+        e.preventDefault(); const v = $("#dict").value; if (!v.trim()) { $(".fb", box).textContent = "Önce duyduğunuzu yazın."; return; }
+        const ok = norm(v) === norm(s); if (ok) score++; fbk(box, ok, `<span lang="en">${esc(s)}</span>`);
+        $("form button", box).disabled = true; $("#dict").readOnly = true;
+        nextBtn(box, i + 1 === p.items.length, () => ++i < p.items.length ? draw() : finish(p, box, score, () => kinds.dictation(p, box)));
+      };
+    };
+    draw();
+  },
+  transform(p, box) {
+    let i = 0, score = 0;
+    const draw = () => {
+      const it = p.items[i];
+      box.innerHTML = `<p class="count">Cümle ${i + 1} / ${p.items.length}</p><p class="q" lang="en" tabindex="-1">${esc(it.q)}</p><form class="play"><label for="tr-${p.id}">${esc(p.ask)}</label><input class="dict" id="tr-${p.id}" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="row"><button class="go">Kontrol et</button></div></form><p class="fb" aria-live="polite"></p><div class="row nx"></div>`;
+      const inp = $("input", box); if (i) inp.focus({ preventScroll: true });
+      $("form", box).onsubmit = e => {
+        e.preventDefault(); if (!inp.value.trim()) { $(".fb", box).textContent = "Önce cümleyi yazın."; return; }
+        const ok = [it.a, ...(it.alt || [])].some(a => plain(inp.value) === plain(a)) && !/amn['’]?t/i.test(inp.value); if (ok) score++;
+        fbk(box, ok, `<span lang="en">${esc(it.a)}</span> ${esc(it.why || "")}`); $("form button", box).disabled = true; inp.readOnly = true;
+        nextBtn(box, i + 1 === p.items.length, () => ++i < p.items.length ? draw() : finish(p, box, score, () => kinds.transform(p, box)));
+      };
+    };
+    draw();
+  },
+  reading(p, box) {
+    box.innerHTML = `<div class="sum"><div class="play"><p class="read" lang="en">${esc(p.text)}</p></div><div class="play qs"></div></div>`;
+    kinds.choice(p, $(".qs", box));
+  },
+  memory(p, box) {
+    const src = mix(WEEK.parts.find(x => x.id === p.from).items).slice(0, p.pairs), all = WEEK.parts.find(x => x.id === p.from).items;
+    const cards = mix(src.flatMap((w, i) => [[i, w[0], "en"], [i, w[1], "tr"]])); let open = [], left = p.pairs, moves = 0, busy = false;
+    box.innerHTML = `<p class="count">0 deneme</p><div class="mem">${cards.map((c, k) => `<button data-k="${k}" aria-label="Kapalı kart ${k + 1}">?</button>`).join("")}</div><p class="fb" aria-live="polite"></p><div class="row nx"></div>`;
+    $(".mem", box).onclick = e => {
+      const b = e.target.closest("button"); if (!b || busy || b.classList.contains("up")) return;
+      const c = cards[b.dataset.k]; b.classList.add("up"); b.textContent = c[1]; b.lang = c[2]; b.removeAttribute("aria-label"); open.push([b, c]);
+      if (c[2] === "en") say(`${p.from}-${all.indexOf(src[c[0]])}`, c[1]);
+      if (open.length < 2) return;
+      moves++; $(".count", box).textContent = `${moves} deneme`; const [x, y] = open; open = [];
+      if (x[1][0] === y[1][0]) {
+        for (const z of [x, y]) { z[0].classList.add("good"); z[0].disabled = true; }
+        fbk(box, true, `<span lang="en">${esc(src[c[0]][0])}</span>: ${esc(src[c[0]][1])}`);
+        if (!--left) { markSeen(p); $(".fb", box).textContent = `Bütün çiftleri ${moves} denemede buldunuz.`; const a = document.createElement("button"); a.className = "go"; a.textContent = "Yeni kartlarla oyna"; a.onclick = () => kinds.memory(p, box); $(".nx", box).append(a); }
+      } else { busy = true; setTimeout(() => { for (const z of [x, y]) { z[0].classList.remove("up"); z[0].textContent = "?"; z[0].removeAttribute("lang"); z[0].setAttribute("aria-label", "Kapalı kart"); } busy = false; }, 1100); }
+    };
+  },
+  sort(p, box) {
+    let i = 0, score = 0, miss = false; const items = mix(p.items), got = p.boxes.map(() => []);
+    box.innerHTML = `<p class="count"></p><p class="q" lang="en"></p><div class="boxes">${p.boxes.map((b, k) => `<button lang="en" data-k="${k}">${esc(b)}<small></small></button>`).join("")}</div><p class="fb" aria-live="polite"></p>`;
+    const show = () => { $(".count", box).textContent = `Cümle ${i + 1} / ${items.length}`; $(".q", box).innerHTML = fmt(items[i].q); };
+    show();
+    $(".boxes", box).onclick = e => {
+      const b = e.target.closest("button"); if (!b) return; const k = +b.dataset.k, it = items[i];
+      if (p.boxes[k] !== it.a) { miss = true; fbk(box, false, esc(p.help)); return; }
+      if (!miss) score++; miss = false; got[k].push(it.q.match(/\[(.+?)\]/)[1]); $("small", b).textContent = got[k].join(", ");
+      b.classList.add("good"); setTimeout(() => b.classList.remove("good"), 600); fbk(box, true, esc(it.why));
+      if (++i < items.length) show(); else { $(".boxes", box).onclick = null; setTimeout(() => finish(p, box, score, () => kinds.sort(p, box)), 1600); }
+    };
+  },
+  speed(p, box) {
+    const best = st.best || 0;
+    box.innerHTML = `<p class="q">Hazır mısınız?</p><p>${best ? `Rekorunuz: ${best} doğru.` : "Her doğru karar 1 sayı getirir, yanlışta doğrusu gösterilir."}</p><div class="row"><button class="go">Başlat</button></div>`;
+    $("button", box).onclick = () => {
+      let deck = mix(p.items), n = 0, hit = 0, left = p.seconds;
+      box.innerHTML = `<div class="row"><span class="clock">${left}</span><span class="count"></span></div><p class="q" lang="en"></p><div class="row op"><button data-v="1">Doğru</button><button data-v="0">Yanlış</button></div><p class="fb" aria-live="polite"></p>`;
+      const show = () => { if (n && n % deck.length === 0) deck = mix(deck); $(".q", box).textContent = deck[n % deck.length][0]; $(".count", box).textContent = `${hit} doğru`; }; show();
+      const end = () => { clearInterval(t); if (!box.isConnected) return; st.best = Math.max(best, hit); markSeen(p); box.innerHTML = `<p class="q" tabindex="-1">${n} cümlede ${hit} doğru</p><p>${hit > best ? "Yeni rekorunuz." : `Rekorunuz: ${st.best} doğru.`}</p><div class="row"><button class="go">Tekrar oyna</button></div>`; $("button", box).onclick = () => kinds.speed(p, box); };
+      const t = setInterval(() => { $(".clock", box).textContent = --left; if (left <= 0) end(); }, 1000);
+      kinds.leave = () => { clearInterval(t); kinds.speed(p, box); };
+      $(".op", box).onclick = e => { const b = e.target.closest("button"); if (!b) return; const it = deck[n % deck.length], ok = +b.dataset.v === it[1]; if (ok) hit++; n++; fbk(box, ok, ok ? "" : it[1] ? `“${esc(it[0])}” hatasız.` : `<span lang="en">${esc(it[2])}</span>`); show(); };
+    };
+  },
+  form(p, box) {
+    box.innerHTML = `<div class="lp"></div><form class="card"><h3>${esc(p.card)}</h3><div class="fields" lang="en">${p.items.map((it, i) => `<fieldset><legend>${esc(it.q)}</legend><div class="row">${it.o.map(o => `<button type="button" data-i="${i}" aria-pressed="false">${esc(o)}</button>`).join("")}</div></fieldset>`).join("")}</div><p class="fb" aria-live="polite"></p><div class="row nx"><button class="go">Formu kontrol et</button></div></form>`;
+    listenBox(p, $(".lp", box)); const pick = {};
+    $(".fields", box).onclick = e => { const b = e.target.closest("button"); if (!b || b.disabled) return; pick[b.dataset.i] = b.textContent; b.parentNode.querySelectorAll("button").forEach(x => { x.classList.toggle("sel", x === b); x.setAttribute("aria-pressed", x === b); }); };
+    $("form", box).onsubmit = e => {
+      e.preventDefault(); if (Object.keys(pick).length < p.items.length) { $(".fb", box).textContent = "Önce bütün satırları doldurun. Konuşmayı istediğiniz kadar dinleyebilirsiniz."; return; }
+      const score = p.items.filter((it, i) => pick[i] === it.a).length;
+      box.querySelectorAll(".fields button").forEach(b => { const it = p.items[b.dataset.i]; b.disabled = true; b.classList.remove("sel"); if (b.textContent === it.a) b.classList.add("good"); else if (b.textContent === pick[b.dataset.i]) b.classList.add("bad"); });
+      $(".fb", box).textContent = `${score} / ${p.items.length} bilgi doğru.`; $(".nx", box).innerHTML = ""; $("form", box).insertAdjacentHTML("afterend", script(p));
+      nextBtn(box, true, () => finish(p, box, score, () => kinds.form(p, box)));
+    };
+  },
+  listen(p, box) {
+    box.innerHTML = `<div class="lp"></div><div class="play qs"></div>`;
+    listenBox(p, $(".lp", box)); kinds.choice(p, $(".qs", box), () => box.insertAdjacentHTML("beforeend", script(p)), () => kinds.listen(p, box));
+  },
+  message(p, box) {
+    let i = 0, score = 0; const log = [], me = () => st.name.trim() || "Alex", put = t => t.replace("@", me());
+    const draw = () => {
+      const it = p.items[i], ask = it && put(it.q); if (it) log.push([0, ask]);
+      box.innerHTML = `<div class="phone"><div class="row"><span style="width:44px;height:44px;border-radius:50%;overflow:hidden">${face(p.who)}</span><b>${esc(p.who)}</b></div>${log.map(m => `<p class="msg${m[0] ? " me" : ""}" lang="en">${esc(m[1])}</p>`).join("")}</div><p class="fb" aria-live="polite">Cevabınızı seçin.</p><div class="play op">${mix(it.o).map(o => `<button lang="en" data-o="${esc(o)}">${esc(put(o))}</button>`).join("")}</div><div class="row nx"></div>`;
+      let miss = false;
+      $(".op", box).onclick = e => {
+        const b = e.target.closest("button"); if (!b || b.disabled) return;
+        if (b.dataset.o !== it.a) { miss = true; b.classList.add("bad"); b.disabled = true; fbk(box, false, "Bu cevap uymuyor. Başka birini deneyin."); return; }
+        if (!miss) score++; log.push([1, put(it.a)]); b.classList.add("good"); box.querySelectorAll(".op button").forEach(x => x.disabled = true); fbk(box, true, esc(it.why));
+        nextBtn(box, i + 1 === p.items.length, () => ++i < p.items.length ? draw() : finish(p, box, score, () => kinds.message(p, box)));
+      };
+    };
+    draw();
+  },
+  intro(p, box) {
+    const F = p.fields;
+    box.innerHTML = `<div class="form">${F.map(([k, l, e, o]) => `<label for="f-${k}">${esc(l)}${o ? `<select id="f-${k}" data-f="${k}">${o.map(x => `<option>${esc(x)}</option>`).join("")}</select>` : `<input id="f-${k}" data-f="${k}" maxlength="40" autocomplete="off" placeholder="${esc(e)}" ${/age/.test(k) ? 'inputmode="numeric"' : ""}>`}</label>`).join("")}</div><label for="mytext"><b>Metniniz</b></label><textarea id="mytext" lang="en" spellcheck="false"></textarea><div class="row"><button class="go c">Metni kopyala</button><button class="m">Alanlardan yeniden oluştur</button></div><p class="fb" aria-live="polite">Boş bıraktığınız alanlarda örnek bilgiler görünür.</p>`;
+    const T = $("textarea", box), make = () => {
+      T.value = p.compose(k => (st.form[k] || "").trim() || F.find(f => f[0] === k)[2], st.name.trim());
+    };
+    box.querySelectorAll("[data-f]").forEach(e => { if (st.form[e.dataset.f]) e.value = st.form[e.dataset.f]; e.oninput = () => { st.form[e.dataset.f] = e.value; if (!st.text) make(); else $(".fb", box).textContent = "Metni elle değiştirdiniz. Yeni bilgileri almak için yeniden oluşturun."; save(); }; });
+    T.oninput = () => { st.text = T.value; markSeen(p); };
+    if (st.text) T.value = st.text; else make();
+    kinds.rename = () => { if (!st.text) make(); };
+    $(".m", box).onclick = () => { st.text = ""; save(); make(); $(".fb", box).textContent = "Metin alanlardaki bilgilerle yenilendi."; };
+    $(".c", box).onclick = () => { copy(T.value, $(".fb", box), T); markSeen(p); };
+  }
+};
+const copy = async (t, msg, area) => { try { await navigator.clipboard.writeText(t); msg.textContent = "Kopyalandı."; } catch { area?.select(); msg.textContent = area ? "Metin seçildi, kopyala komutunu kullanın." : t; } };
+
+const byId = id => WEEK.parts.find(p => p.id === id), order = WEEK.stages.flatMap(s => s[1]);
+$("#map").innerHTML = WEEK.stages.map(s => `<section class="stage"><div class="in"><h2>${esc(s[0])}</h2><div class="tiles">${s[1].map(id => `<a class="tile" href="#${id}">${icon(byId(id).type)}<b>${esc(byId(id).name)}</b><span></span></a>`).join("")}</div></div></section>`).join("");
+$("#main").innerHTML = order.map((id, i) => { const p = byId(id), a = order[i - 1], b = order[i + 1]; return `<section class="act" id="act-${id}"><div class="in"><div><h2 tabindex="-1">${esc(p.name)}</h2><p class="hint">${esc(p.hint)}</p></div><div class="panel"><div class="play" id="p-${id}"></div></div><div class="foot"><a href="#${a || "harita"}">${a ? "Önceki: " + esc(byId(a).name) : "Etkinlikler"}</a><a href="#${b || "sonuc"}">${b ? "Sonraki: " + esc(byId(b).name) : "Sonucunuz"}</a></div></div></section>`; }).join("");
+for (const p of WEEK.parts) kinds[p.type](p, $(`#p-${p.id}`));
+const route = first => {
+  hush(); kinds.leave?.(); kinds.leave = null;
+  const id = location.hash.slice(1), p = byId(id);
+  document.body.classList.toggle("on", !!p); document.querySelectorAll(".act").forEach(x => x.classList.toggle("cur", x.id === "act-" + id));
+  if (p) { scrollTo(0, 0); $(`#act-${id} h2`).focus({ preventScroll: true }); if (p.type === "summary") markSeen(p); }
+  else if (id === "sonuc") $(".end").scrollIntoView(); else if (first !== true) $("#map").scrollIntoView();
+};
+addEventListener("hashchange", route);
+const N = $("#myname"), greet = () => WEEK.greet?.(st.name.trim());
+if (!st.name) try { st.name = localStorage.getItem("ydl100-ad") || ""; } catch {}
+N.value = st.name; greet(); kinds.rename?.();
+N.oninput = () => { st.name = N.value; save(); try { localStorage.setItem("ydl100-ad", st.name); } catch {} greet(); kinds.rename?.(); };
+WEEK.boot?.();
+$("#copyres").onclick = () => { const r = results(); copy(`YDL 100, ${WEEK.title}\nAd: ${st.name || "-"}\nPuan: ${r.got} / ${r.max}\nTamamlanan etkinlik: ${r.n} / ${scored.length}\n` + scored.map(p => `${p.name}: ${st.score[p.id] ?? "-"} / ${maxOf(p)}`).join("\n"), $("#resmsg")); };
+let sure = false;
+$("#reset").onclick = e => { if (!sure) { sure = true; e.target.textContent = "Tüm puanlar silinsin mi? Evet, sil"; return; } st = { name: "", score: {}, seen: {}, form: {}, text: "" }; save(); location.reload(); };
+results(); route(true);
+}
+</script>
+</body>
+</html>
